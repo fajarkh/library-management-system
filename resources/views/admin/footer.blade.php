@@ -16,3 +16,4 @@
     <script src="{{asset('admin/vendor/jquery-validation/jquery.validate.min.js')}}"></script>
     <script src="{{asset('admin/js/front.js')}}"></script>
     @vite('resources/js/image-fallbacks.js')
+    @vite('resources/js/validation.js')
