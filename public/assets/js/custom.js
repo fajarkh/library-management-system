@@ -4,16 +4,16 @@ document.addEventListener('alpine:init', function () {
 			activeFilter: 'all',
 			sortBy: 'default',
 			matchesFilter(item) {
-				return this.activeFilter !== 'popular' || item.dataset.popular === 'true';
+				return this.activeFilter !== 'popular' || Number(item.dataset.popularCount) > 0;
 			},
 			setFilter(filter) {
 				this.activeFilter = filter;
-				this.sortBy = filter === 'latest' ? 'latest' : 'default';
+				this.sortBy = filter === 'latest' || filter === 'popular' ? filter : 'default';
 				this.sortBooks();
 			},
 			setSort(sortBy) {
 				this.sortBy = sortBy;
-				this.activeFilter = sortBy === 'latest' ? 'latest' : 'all';
+				this.activeFilter = sortBy === 'latest' || sortBy === 'popular' ? sortBy : 'all';
 				this.sortBooks();
 			},
 			sortBooks() {
@@ -26,6 +26,9 @@ document.addEventListener('alpine:init', function () {
 					let comparison = 0;
 
 					switch (this.sortBy) {
+						case 'popular':
+							comparison = Number(second.dataset.popularCount) - Number(first.dataset.popularCount);
+							break;
 						case 'title-asc':
 							comparison = first.dataset.title.localeCompare(second.dataset.title, undefined, { sensitivity: 'base' });
 							break;

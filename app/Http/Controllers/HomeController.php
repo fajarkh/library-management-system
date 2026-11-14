@@ -25,7 +25,11 @@ class HomeController extends Controller
 
     public function index()
     {
-        $data = Book::all();
+        $data = Book::query()
+            ->withCount([
+                'borrows as popular_borrows_count' => fn ($query) => $query->whereIn('status', ['Approved', 'Returned']),
+            ])
+            ->get();
 
         $category = Category::all();
 

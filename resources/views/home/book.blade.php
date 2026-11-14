@@ -26,6 +26,7 @@
               <select aria-label="{{ __('Sort books') }}" x-model="sortBy" @change="setSort($event.target.value)">
                 <option value="default">{{ __('Default order') }}</option>
                 <option value="latest">{{ __('Latest') }}</option>
+                <option value="popular">{{ __('Most borrowed') }}</option>
                 <option value="title-asc">{{ __('Title A-Z') }}</option>
                 <option value="title-desc">{{ __('Title Z-A') }}</option>
                 <option value="author-asc">{{ __('Author A-Z') }}</option>
@@ -45,7 +46,7 @@
               data-author="{{ $data->auther_name }}"
               data-quantity="{{ (int) $data->quantity }}"
               data-created-at="{{ $data->created_at ? $data->created_at->getTimestamp() : 0 }}"
-              data-popular="true"
+              data-popular-count="{{ (int) $data->popular_borrows_count }}"
               x-show="matchesFilter($el)"
               x-transition.opacity.duration.200ms
             >
