@@ -4,8 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Jetstream\Http\Livewire\UpdateProfileInformationForm;
-use Livewire\Livewire;
 use Tests\TestCase;
 
 class ProfileInformationTest extends TestCase
@@ -14,23 +12,38 @@ class ProfileInformationTest extends TestCase
 
     public function test_current_profile_information_is_available(): void
     {
-        $this->actingAs($user = User::factory()->create());
+        $this->actingAs($user = User::factory()->create(['usertype' => 'admin']));
 
-        $component = Livewire::test(UpdateProfileInformationForm::class);
-
-        $this->assertEquals($user->name, $component->state['name']);
-        $this->assertEquals($user->email, $component->state['email']);
+        $this->get(route('profile.show'))
+            ->assertOk()
+            ->assertSeeText($user->name)
+            ->assertSeeText($user->email);
     }
 
-    public function test_profile_information_can_be_updated(): void
+    public function test_admin_avatar_uses_a_local_fallback_when_no_photo_is_uploaded(): void
     {
         $this->actingAs($user = User::factory()->create());
 
-        Livewire::test(UpdateProfileInformationForm::class)
-            ->set('state', ['name' => 'Test Name', 'email' => 'test@example.com'])
-            ->call('updateProfileInformation');
+        $sidebar = view('admin.sidebar')->render();
 
-        $this->assertEquals('Test Name', $user->fresh()->name);
-        $this->assertEquals('test@example.com', $user->fresh()->email);
+        $this->assertStringContainsString('data-image-fallback="avatar"', $sidebar);
+        $this->assertStringContainsString('data-image-seed="user-'.$user->id.'-'.$user->name.'"', $sidebar);
+        $this->assertStringContainsString('src=""', $sidebar);
+        $this->assertStringNotContainsString('ui-avatars.com', $sidebar);
+    }
+
+    public function test_profile_information_update_route_is_disabled(): void
+    {
+        $this->actingAs($user = User::factory()->create());
+        $name = $user->name;
+        $email = $user->email;
+
+        $this->put('/user/profile-information', [
+            'name' => 'Test Name',
+            'email' => 'test@example.com',
+        ])->assertNotFound();
+
+        $this->assertSame($name, $user->fresh()->name);
+        $this->assertSame($email, $user->fresh()->email);
     }
 }

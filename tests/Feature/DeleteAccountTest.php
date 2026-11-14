@@ -4,43 +4,28 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Jetstream\Features;
-use Laravel\Jetstream\Http\Livewire\DeleteUserForm;
-use Livewire\Livewire;
 use Tests\TestCase;
 
 class DeleteAccountTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_user_accounts_can_be_deleted(): void
+    public function test_account_deletion_is_not_offered_on_the_profile_page(): void
     {
-        if (! Features::hasAccountDeletionFeatures()) {
-            $this->markTestSkipped('Account deletion is not enabled.');
-        }
+        $this->actingAs(User::factory()->create(['usertype' => 'admin']));
 
-        $this->actingAs($user = User::factory()->create());
-
-        $component = Livewire::test(DeleteUserForm::class)
-            ->set('password', 'password')
-            ->call('deleteUser');
-
-        $this->assertNull($user->fresh());
+        $this->get(route('profile.show'))
+            ->assertOk()
+            ->assertDontSee(__('Delete Account'));
     }
 
-    public function test_correct_password_must_be_provided_before_account_can_be_deleted(): void
+    public function test_profile_page_does_not_offer_profile_editing_or_password_changes(): void
     {
-        if (! Features::hasAccountDeletionFeatures()) {
-            $this->markTestSkipped('Account deletion is not enabled.');
-        }
+        $this->actingAs(User::factory()->create(['usertype' => 'admin']));
 
-        $this->actingAs($user = User::factory()->create());
-
-        Livewire::test(DeleteUserForm::class)
-            ->set('password', 'wrong-password')
-            ->call('deleteUser')
-            ->assertHasErrors(['password']);
-
-        $this->assertNotNull($user->fresh());
+        $this->get(route('profile.show'))
+            ->assertOk()
+            ->assertDontSee(__('Update Profile Information'))
+            ->assertDontSee(__('Update Password'));
     }
 }
