@@ -31,4 +31,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'school' => [
+        'base_url' => env('SCHOOL_API_BASE_URL'),
+        'token' => env('SCHOOL_API_TOKEN'),
+        'sync_enabled' => env('SCHOOL_SYNC_ENABLED', false),
+        'batch_size' => (int) env('SCHOOL_SYNC_BATCH_SIZE', 200),
+        'timeout' => (int) env('SCHOOL_API_TIMEOUT', 10),
+    ],
+
 ];

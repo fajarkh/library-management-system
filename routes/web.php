@@ -1,10 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\AdminController;
-
 use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,7 +15,17 @@ use App\Http\Controllers\HomeController;
 |
 */
 
-Route::get('/', [HomeController::class,'index']);
+Route::get('/', [HomeController::class, 'index']);
+
+Route::post('/locale', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate([
+        'locale' => ['required', 'in:en,id'],
+    ]);
+
+    $request->session()->put('locale', $validated['locale']);
+
+    return redirect()->back();
+})->name('locale.update');
 
 Route::middleware([
     'auth:sanctum',
@@ -29,29 +37,31 @@ Route::middleware([
     })->name('dashboard');
 });
 
-Route::get('/home', [AdminController::class,'index'])->middleware(['auth']);
+Route::get('/home', [AdminController::class, 'index'])->middleware(['auth']);
 
 Route::middleware(['auth', 'admin'])->group(function () {
+    Route::view('/profile', 'admin.profile')->name('profile.show');
+
     // CATEGORY MANAGEMENT
-    Route::get('/category_page', [AdminController::class,'category_page']);
-    Route::post('/add_category', [AdminController::class,'add_category']);
-    Route::get('/cat_delete/{id}', [AdminController::class,'cat_delete']);
-    Route::get('/edit_category/{id}', [AdminController::class,'edit_category']);
-    Route::post('/update_category/{id}', [AdminController::class,'update_category']);
+    Route::get('/category_page', [AdminController::class, 'category_page']);
+    Route::post('/add_category', [AdminController::class, 'add_category']);
+    Route::get('/cat_delete/{id}', [AdminController::class, 'cat_delete']);
+    Route::get('/edit_category/{id}', [AdminController::class, 'edit_category']);
+    Route::post('/update_category/{id}', [AdminController::class, 'update_category']);
 
     // BOOKS MANAGEMENT
-    Route::get('/add_book', [AdminController::class,'add_book']);
-    Route::post('/store_book', [AdminController::class,'store_book']);
-    Route::get('/show_book', [AdminController::class,'show_book']);
-    Route::get('/book_delete/{id}', [AdminController::class,'book_delete']);
-    Route::get('/edit_book/{id}', [AdminController::class,'edit_book']);
-    Route::post('/update_book/{id}', [AdminController::class,'update_book']);
+    Route::get('/add_book', [AdminController::class, 'add_book']);
+    Route::post('/store_book', [AdminController::class, 'store_book']);
+    Route::get('/show_book', [AdminController::class, 'show_book']);
+    Route::get('/book_delete/{id}', [AdminController::class, 'book_delete']);
+    Route::get('/edit_book/{id}', [AdminController::class, 'edit_book']);
+    Route::post('/update_book/{id}', [AdminController::class, 'update_book']);
 
     // BORROW MANAGEMENT
-    Route::get('/borrow_request', [AdminController::class,'borrow_request'])->middleware(['auth', 'admin']);
-    Route::get('/approved_book/{id}', [AdminController::class,'approved_book']);
-    Route::get('/returned_book/{id}', [AdminController::class,'returned_book']);
-    Route::get('/rejected_book/{id}', [AdminController::class,'rejected_book']);
+    Route::get('/borrow_request', [AdminController::class, 'borrow_request'])->name('borrow_request');
+    Route::post('/approved_book/{id}', [AdminController::class, 'approved_book'])->name('approved_book');
+    Route::post('/returned_book/{id}', [AdminController::class, 'returned_book'])->name('returned_book');
+    Route::post('/rejected_book/{id}', [AdminController::class, 'rejected_book'])->name('rejected_book');
 
     // USERS MANAGEMENT
     Route::get('/add_user', [AdminController::class, 'add_user'])->name('add_user');
@@ -68,10 +78,13 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/generate-all-qr-pdf', [AdminController::class, 'generateAllQrPdf'])->name('generateAllQrPdf');
 });
 
-Route::get('/borrow_books/{id}', [HomeController::class,'borrow_books']);
-Route::get('/book_history', [HomeController::class,'book_history']);
-Route::get('/book_details/{id}', [HomeController::class,'book_details']);
-Route::get('/cancel_req/{id}', [HomeController::class,'cancel_req']);
-Route::get('/explore', [HomeController::class,'explore']);
-Route::get('/search', [HomeController::class,'search']);
-Route::get('/cat_search/{id}', [HomeController::class,'cat_search']);
+Route::middleware('auth')->group(function () {
+    Route::post('/borrow_books/{id}', [HomeController::class, 'borrow_books'])->name('borrow_books');
+    Route::get('/book_history', [HomeController::class, 'book_history']);
+    Route::delete('/cancel_req/{id}', [HomeController::class, 'cancel_req'])->name('cancel_req');
+});
+
+Route::get('/book_details/{id}', [HomeController::class, 'book_details']);
+Route::get('/explore', [HomeController::class, 'explore']);
+Route::get('/search', [HomeController::class, 'search']);
+Route::get('/cat_search/{id}', [HomeController::class, 'cat_search']);

@@ -2,11 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\User;
-use App\Models\Category;
 use App\Models\Book;
 use App\Models\Borrow;
+use App\Models\Category;
+use App\Models\LibraryMember;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
@@ -18,9 +19,9 @@ class DatabaseSeeder extends Seeder
         // 1. Buat user Admin
         $admin = User::create([
             'name' => 'Admin Perpustakaan',
-            'email' => 'admin@perpustakaan.go.id',
+            'email' => 'admin@gmail.com',
             'usertype' => 'admin',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('123123'),
             'phone' => '021-5555-1234',
             'address' => 'Jl. Merdeka No. 1, Jakarta Pusat',
         ]);
@@ -41,7 +42,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
         ])->each(function ($user) use ($faker) {
             $user->update([
-                'phone' => '08' . $faker->numerify('##########'),
+                'phone' => '08'.$faker->numerify('##########'),
                 'address' => $faker->address(),
             ]);
         });
@@ -72,12 +73,29 @@ class DatabaseSeeder extends Seeder
         // 6. Buat Data Peminjaman (30 record)
         $bukuIds = Book::pluck('id')->toArray();
         $userIds = User::where('usertype', 'user')->pluck('id')->toArray();
+        $memberIds = [];
+
+        foreach (User::whereIn('id', $userIds)->get() as $user) {
+            $memberIds[$user->id] = LibraryMember::firstOrCreate(
+                ['user_id' => $user->id],
+                [
+                    'member_code' => 'LOCAL-'.$user->id,
+                    'member_type' => 'local',
+                    'name' => $user->name,
+                    'membership_status' => 'active',
+                ]
+            )->id;
+        }
+
         $statuses = ['Pending', 'Approved', 'Rejected', 'Returned'];
 
         for ($i = 0; $i < 30; $i++) {
+            $userId = $faker->randomElement($userIds);
+
             Borrow::create([
                 'book_id' => $faker->randomElement($bukuIds),
-                'user_id' => $faker->randomElement($userIds),
+                'user_id' => $userId,
+                'member_id' => $memberIds[$userId],
                 'status' => $faker->randomElement($statuses),
             ]);
         }

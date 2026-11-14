@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
   <head>
     @include('admin.css')
 
@@ -70,31 +70,31 @@
       <div class="page-content">
         <div class="container-fluid">
 
-          <h1 class="page-title">Borrow Request</h1>
+          <h1 class="page-title">{{ __('Borrow Request') }}</h1>
 
           <div class="card">
             <div class="table-responsive">
               <table class="table table-hover align-middle">
                 <thead>
                   <tr>
-                    <th>User Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Book Title</th>
-                    <th>Quantity</th>
-                    <th>Status</th>
-                    <th>Book Image</th>
-                    <th>Action</th>
+                    <th>{{ __('User Name') }}</th>
+                    <th>{{ __('Email') }}</th>
+                    <th>{{ __('Phone') }}</th>
+                    <th>{{ __('Book Title') }}</th>
+                    <th>{{ __('Quantity') }}</th>
+                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Book Image') }}</th>
+                    <th>{{ __('Action') }}</th>
                   </tr>
                 </thead>
                 <tbody>
                   @foreach($data as $req)
                   <tr>
-                    <td>{{ $req->user->name }}</td>
-                    <td>{{ $req->user->email }}</td>
-                    <td>{{ $req->user->phone }}</td>
-                    <td>{{ $req->book->title }}</td>
-                    <td>{{ $req->book->quantity }}</td>
+                    <td>{{ $req->member->name ?? $req->user->name ?? '-' }}</td>
+                    <td>{{ $req->member->user->email ?? $req->user->email ?? '-' }}</td>
+                    <td>{{ $req->member->user->phone ?? $req->user->phone ?? '-' }}</td>
+                    <td>{{ $req->book->title ?? '-' }}</td>
+                    <td>{{ $req->book->quantity ?? '-' }}</td>
 
                     <td>
                       <span class="status 
@@ -102,18 +102,32 @@
                         @elseif($req->status == 'Returned') returned 
                         @elseif($req->status == 'Rejected') rejected 
                         @else applied @endif">
-                        {{ $req->status }}
+                        {{ __($req->status) }}
                       </span>
                     </td>
 
                     <td>
-                      <img src="{{ asset('book/' . $req->book->book_img) }}" alt="Book Image" class="img-book">
+                      @if($req->book)
+                        <img @if($req->book->book_image_url) src="{{ $req->book->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $req->book->id . '-' . $req->book->title }}" alt="{{ $req->book->title }}" class="img-book" loading="lazy" decoding="async">
+                      @endif
                     </td>
 
                     <td>
-                      <a href="{{ url('approved_book', $req->id) }}" class="btn btn-sm btn-warning">Approve</a>
-                      <a href="{{ url('returned_book', $req->id) }}" class="btn btn-sm btn-info">Returned</a>
-                      <a href="{{ url('rejected_book', $req->id) }}" class="btn btn-sm btn-danger">Reject</a>
+                      @if(in_array($req->status, ['Applied', 'Pending'], true))
+                        <form method="POST" action="{{ route('approved_book', $req->id) }}" class="d-inline">
+                          @csrf
+                          <button type="submit" class="btn btn-sm btn-warning">{{ __('Approve') }}</button>
+                        </form>
+                        <form method="POST" action="{{ route('rejected_book', $req->id) }}" class="d-inline">
+                          @csrf
+                          <button type="submit" class="btn btn-sm btn-danger">{{ __('Reject') }}</button>
+                        </form>
+                      @elseif($req->status == 'Approved')
+                        <form method="POST" action="{{ route('returned_book', $req->id) }}" class="d-inline">
+                          @csrf
+                          <button type="submit" class="btn btn-sm btn-info">{{ __('Returned') }}</button>
+                        </form>
+                      @endif
                     </td>
                   </tr>
                   @endforeach

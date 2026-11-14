@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
   @include('admin.css')
   <style>
@@ -55,7 +55,7 @@
         @if(session()->has('message'))
           <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
             {{ session()->get('message') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -63,47 +63,60 @@
 
         {{-- Card Form --}}
         <div class="card">
-          <h1>Edit User</h1>
+          <h1>{{ __('Edit User') }}</h1>
 
           <form action="{{ url('update_user', $data->id) }}" method="POST">
             @csrf
 
             <div class="mb-3">
-              <label>Name</label>
+              <label>{{ __('Name') }}</label>
               <input type="text" name="name" value="{{ $data->name }}" class="form-control" required>
             </div>
 
             <div class="mb-3">
-              <label>Email</label>
+              <label>{{ __('Email') }}</label>
               <input type="email" name="email" value="{{ $data->email }}" class="form-control" required>
             </div>
 
             <div class="mb-3">
-              <label>Phone</label>
+              <label>{{ __('Phone') }}</label>
               <input type="text" name="phone" value="{{ $data->phone }}" class="form-control">
             </div>
 
             <div class="mb-3">
-              <label>Address</label>
+              <label>{{ __('Address') }}</label>
               <textarea name="address" class="form-control" rows="3">{{ $data->address }}</textarea>
             </div>
 
             <!-- <div class="mb-3">
-              <label>Password <small>(Leave blank to keep current)</small></label>
+              <label>{{ __('Password') }} <small>({{ __('Leave blank to keep current') }})</small></label>
               <input type="password" name="password" class="form-control">
             </div> -->
 
             <div class="mb-3">
-              <label>User Type</label>
+              <label>{{ __('User Type') }}</label>
               <select name="usertype" class="form-control">
-                <option value="user" {{ $data->usertype=='user' ? 'selected' : '' }}>User</option>
-                <option value="admin" {{ $data->usertype=='admin' ? 'selected' : '' }}>Admin</option>
+                <option value="user" {{ $data->usertype=='user' ? 'selected' : '' }}>{{ __('User') }}</option>
+                <option value="admin" {{ $data->usertype=='admin' ? 'selected' : '' }}>{{ __('Admin') }}</option>
+                <option value="staff" {{ $data->usertype=='staff' ? 'selected' : '' }}>{{ __('Staff') }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="member_id">{{ __('Library Member') }}</label>
+              <select id="member_id" name="member_id" class="form-control">
+                <option value="">{{ __('No linked member') }}</option>
+                @foreach($members as $member)
+                  <option value="{{ $member->id }}" {{ $data->libraryMember?->id === $member->id ? 'selected' : '' }}>
+                    {{ $member->name }} ({{ $member->member_code }})
+                  </option>
+                @endforeach
               </select>
             </div>
 
             <div class="text-center mt-4">
-              <button type="submit" class="btn btn-info">Update User</button>
-              <a href="{{ url('show_user') }}" class="btn btn-outline-light">Cancel</a>
+              <button type="submit" class="btn btn-info">{{ __('Update User') }}</button>
+              <a href="{{ url('show_user') }}" class="btn btn-outline-light">{{ __('Cancel') }}</a>
             </div>
           </form>
         </div>

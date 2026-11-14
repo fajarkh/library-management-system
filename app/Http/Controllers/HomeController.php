@@ -2,87 +2,139 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Book;
 use App\Models\Borrow;
 use App\Models\Category;
-use Illuminate\Support\Facades\Auth;
-use Endroid\QrCode\QrCode;
-use Endroid\QrCode\Writer\PngWriter;
+use App\Models\LibraryMember;
+use App\Models\User;
 use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel;
+use Endroid\QrCode\QrCode;
 use Endroid\QrCode\RoundBlockSizeMode;
+use Endroid\QrCode\Writer\PngWriter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
     public function index()
     {
         $data = Book::all();
-        
+
         $category = Category::all();
 
-        $title = 'Home';
+        $title = __('Home');
 
         return view('home.index', compact('data', 'category', 'title'));
     }
 
     public function borrow_books($id)
     {
-        if (!Auth::check()) {
-            return redirect()->back()->with('message', 'You must login to borrow a book.');
+        $user = Auth::user();
+        abort_unless($user !== null, 401);
+
+        $result = DB::transaction(function () use ($id, $user): string {
+            $user = User::query()->lockForUpdate()->findOrFail($user->id);
+            $book = Book::query()->lockForUpdate()->findOrFail($id);
+
+            if ((int) $book->quantity <= 0) {
+                return 'out_of_stock';
+            }
+
+            $member = $user->libraryMember()->firstOrCreate([], [
+                'member_code' => 'LOCAL-'.$user->id,
+                'member_type' => 'local',
+                'name' => $user->name,
+                'membership_status' => 'active',
+            ]);
+
+            if ($member->membership_status !== 'active' || $member->source_status === 'inactive') {
+                return 'inactive_member';
+            }
+
+            $existing = Borrow::query()
+                ->where('book_id', $book->id)
+                ->where(function ($query) use ($member, $user): void {
+                    $query->where('member_id', $member->id)
+                        ->orWhere('user_id', $user->id);
+                })
+                ->whereIn('status', ['Applied', 'Pending', 'Approved'])
+                ->exists();
+
+            if ($existing) {
+                return 'existing_request';
+            }
+
+            $borrow = new Borrow;
+            $borrow->book_id = $book->id;
+            $borrow->user_id = $user->id;
+            $borrow->member_id = $member->id;
+            $borrow->status = 'Applied';
+            $borrow->save();
+
+            return 'created';
+        });
+
+        if ($result === 'out_of_stock') {
+            return redirect()->back()->with('message', __('Book is already out of stock.'));
         }
 
-        $data = Book::find($id);
-
-        if (!$data) {
-            return redirect()->back()->with('message', 'Book not found.');
+        if ($result === 'inactive_member') {
+            return redirect()->back()->with('message', __('Your library membership is not active.'));
         }
 
-        if ($data->quantity <= 0) {
-            return redirect()->back()->with('message', 'Book is already out of stock.');
+        if ($result === 'existing_request') {
+            return redirect()->back()->with('message', __('You already have a pending or approved request for this book.'));
         }
 
-        $user_id = Auth::user()->id;
-
-        $existing = Borrow::where('book_id', $id)
-                  ->where('user_id', $user_id)
-                  ->whereIn('status', ['Applied', 'Approved'])
-                  ->first();
-
-        if ($existing) {
-            return redirect()->back()->with('message', 'You already have a pending or approved request for this book.');
-        }
-
-        $borrow = new Borrow;
-        $borrow->book_id = $id;
-        $borrow->user_id = $user_id;
-        $borrow->status = 'Applied';
-        $borrow->save();
-
-        return redirect()->back()->with('message', 'A request is sent to admin to borrow this book.');
+        return redirect()->back()->with('message', __('A request is sent to admin to borrow this book.'));
     }
 
     public function book_history()
     {
         if (Auth::check()) {
-            $user_id = Auth::user()->id;
-            $data = Borrow::where('user_id', '=', $user_id)->get();
+            $user = User::query()->with('libraryMember')->findOrFail(Auth::id());
+            $member = $user->libraryMember;
+            $data = Borrow::with('book')
+                ->where(function ($query) use ($user, $member): void {
+                    $query->where('user_id', $user->id);
 
-            $title = 'My History';
-            
+                    if ($member !== null) {
+                        $query->orWhere('member_id', $member->id);
+                    }
+                })
+                ->latest()
+                ->get();
+
+            $title = __('My History');
+
             return view('home.book_history', compact('data', 'title'));
         } else {
-            return redirect()->route('login')->with('message', 'Please login first.');
+            return redirect()->route('login')->with('message', __('Please login first.'));
         }
     }
 
     public function cancel_req($id)
     {
-        $data = Borrow::find($id);
+        $user = Auth::user();
+        abort_unless($user !== null, 401);
 
-        $data->delete();
+        DB::transaction(function () use ($id, $user): void {
+            $data = Borrow::query()->lockForUpdate()->findOrFail($id);
+            $isOwner = $data->user_id === $user->id
+                || ($data->member_id !== null && LibraryMember::query()
+                    ->whereKey($data->member_id)
+                    ->where('user_id', $user->id)
+                    ->exists());
 
-        return redirect()->back()->with('message', 'Book Borrow request canceled successfully');
+            abort_unless($isOwner, 403);
+            abort_unless(in_array($data->status, ['Applied', 'Pending'], true), 403);
+
+            $data->delete();
+        });
+
+        return redirect()->back()->with('message', __('Book Borrow request canceled successfully'));
     }
 
     public function explore()
@@ -91,7 +143,7 @@ class HomeController extends Controller
 
         $data = Book::all();
 
-        $title = 'Explore Books';
+        $title = __('Explore Books');
 
         return view('home.explore', compact('data', 'category', 'title'));
     }
@@ -102,9 +154,9 @@ class HomeController extends Controller
 
         $search = $request->search;
 
-        $data = Book::where('title', 'LIKE', '%'. $search. '%')->orWhere('auther_name', 'LIKE', '%'. $search. '%')->get();
+        $data = Book::where('title', 'LIKE', '%'.$search.'%')->orWhere('auther_name', 'LIKE', '%'.$search.'%')->get();
 
-        $title = 'Search';
+        $title = __('Search');
 
         return view('home.explore', compact('data', 'category', 'title'));
     }
@@ -115,7 +167,7 @@ class HomeController extends Controller
 
         $data = Book::where('category_id', $id)->get();
 
-        $title = 'Category Search';
+        $title = __('Category Search');
 
         return view('home.explore', compact('data', 'category', 'title'));
     }
@@ -124,11 +176,11 @@ class HomeController extends Controller
     {
         $data = Book::find($id);
 
-        if (!$data) {
-            return redirect()->back()->with('message', 'Book not found.');
+        if (! $data) {
+            return redirect()->back()->with('message', __('Book not found.'));
         }
 
-        $bookUrl = url('book_details/' . $data->id);
+        $bookUrl = url('book_details/'.$data->id);
 
         $qr = QrCode::create($bookUrl)
             ->setEncoding(new Encoding('UTF-8'))
@@ -137,11 +189,11 @@ class HomeController extends Controller
             ->setMargin(10)
             ->setRoundBlockSizeMode(RoundBlockSizeMode::Margin);
 
-        $writer = new PngWriter();
+        $writer = new PngWriter;
         $result = $writer->write($qr);
         $data->qr_base64 = base64_encode($result->getString());
 
-        $title = 'Books Details';
+        $title = __('Books Details');
 
         return view('home.book_details', compact('data', 'title'));
     }

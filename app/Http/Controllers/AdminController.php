@@ -2,56 +2,47 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\User;
 use App\Models\Book;
-use App\Models\Category;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Borrow;
+use App\Models\Category;
+use App\Models\LibraryMember;
+use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\PngWriter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\Response;
-use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdminController extends Controller
 {
     public function index()
     {
-        if(Auth::id())
-
-        {
+        if (Auth::id()) {
             $user_type = Auth()->user()->usertype;
 
-            if($user_type == 'admin')
+            if ($user_type == 'admin') {
+                $user = User::all()->count();
+                $book = Book::all()->count();
+                $borrow = Borrow::where('status', 'Approved')->count();
+                $returned = Borrow::where('status', 'Returned')->count();
 
-                {
-                    $user = User::all()->count();
-                    $book = Book::all()->count();
-                    $borrow = Borrow::where('status', 'Approved')->count();
-                    $returned = Borrow::where('status', 'Returned')->count();
+                $title = __('Admin Dashboard');
 
-                    $title = 'Admin Dashboard';
+                return view('admin.index', compact('user', 'book', 'borrow', 'returned', 'title'));
+            } elseif ($user_type == 'user') {
+                $data = Book::all();
 
-                    return view('admin.index', compact('user', 'book', 'borrow', 'returned', 'title'));
-                }
+                $category = Category::all();
 
-            else if($user_type == 'user')
+                $title = __('Home');
 
-                {
-                    $data = Book::all();
-
-                    $category = Category::all();
-
-                    $title = 'Home';
-
-                    return view('home.index', compact('data', 'category', 'title'));
-                }
-
-            else
-
-                {
-                    return redirect()->back();
-                }
+                return view('home.index', compact('data', 'category', 'title'));
+            } else {
+                return redirect()->back();
+            }
         }
     }
 
@@ -59,7 +50,7 @@ class AdminController extends Controller
     {
         $data = Category::all();
 
-        $title = 'All Category';
+        $title = __('All Category');
 
         return view('admin.category', compact('data', 'title'));
     }
@@ -72,7 +63,7 @@ class AdminController extends Controller
 
         $data->save();
 
-        return redirect()->back()->with('message', 'Category Added Successfully');
+        return redirect()->back()->with('message', __('Category Added Successfully'));
     }
 
     public function cat_delete($id)
@@ -81,14 +72,14 @@ class AdminController extends Controller
 
         $data->delete();
 
-        return redirect()->back()->with('message', 'Category Deleted Successfully');
+        return redirect()->back()->with('message', __('Category Deleted Successfully'));
     }
 
     public function edit_category($id)
     {
         $data = Category::find($id);
 
-        $title = 'Edit Category';
+        $title = __('Edit Category');
 
         return view('admin.edit_category', compact('data', 'title'));
     }
@@ -101,14 +92,14 @@ class AdminController extends Controller
 
         $data->save();
 
-        return redirect('/category_page')->with('message', 'Category Update Successfully');
+        return redirect('/category_page')->with('message', __('Category Update Successfully'));
     }
 
     public function add_book()
     {
         $data = Category::all();
 
-        $title = 'Add Books';
+        $title = __('Add Books');
 
         return view('admin.add_book', compact('data', 'title'));
     }
@@ -133,7 +124,7 @@ class AdminController extends Controller
         $data->quantity = $validatedData['quantity'];
         $data->description = $validatedData['description'] ?? null;
         $data->category_id = $validatedData['category'];
-        $data->book_code = 'BK-' . strtoupper(uniqid());
+        $data->book_code = 'BK-'.strtoupper(uniqid());
 
         if ($request->hasFile('book_img')) {
             $book_image = $request->file('book_img');
@@ -151,24 +142,24 @@ class AdminController extends Controller
 
         $data->save();
 
-        return redirect()->back()->with('message', 'Book Added Successfully');
+        return redirect()->back()->with('message', __('Book Added Successfully'));
     }
 
     public function show_book()
     {
         $book = Book::all();
 
-        $writer = new PngWriter();
+        $writer = new PngWriter;
 
         foreach ($book as $b) {
-            $bookUrl = url('book_details/' . $b->id);
+            $bookUrl = url('book_details/'.$b->id);
 
             $qr = QrCode::create($bookUrl)->setSize(120)->setMargin(5);
             $result = $writer->write($qr);
             $b->qr_base64 = base64_encode($result->getString());
         }
 
-        $title = 'All Books';
+        $title = __('All Books');
 
         return view('admin.show_book', compact('book', 'title'));
     }
@@ -179,16 +170,16 @@ class AdminController extends Controller
 
         $data->delete();
 
-        return redirect()->back()->with('message', 'Book Deleted Successfully');
+        return redirect()->back()->with('message', __('Book Deleted Successfully'));
     }
 
     public function edit_book($id)
     {
         $data = Book::find($id);
-        
+
         $category = Category::all();
 
-        $title = 'Edit Books';
+        $title = __('Edit Books');
 
         return view('admin.edit_book', compact('data', 'category', 'title'));
     }
@@ -216,115 +207,108 @@ class AdminController extends Controller
         $data->category_id = $validatedData['category'];
 
         if ($request->hasFile('book_img')) {
-            if ($data->book_img && file_exists(public_path('book/' . $data->book_img))) {
-                unlink(public_path('book/' . $data->book_img));
+            if ($data->book_img && file_exists(public_path('book/'.$data->book_img))) {
+                unlink(public_path('book/'.$data->book_img));
             }
 
             $book_image = $request->file('book_img');
-            $book_image_name = time() . '_' . $book_image->getClientOriginalName();
+            $book_image_name = time().'_'.$book_image->getClientOriginalName();
             $book_image->move(public_path('book'), $book_image_name);
             $data->book_img = $book_image_name;
         }
 
         if ($request->hasFile('auther_img')) {
-            if ($data->auther_img && file_exists(public_path('auther/' . $data->auther_img))) {
-                unlink(public_path('auther/' . $data->auther_img));
+            if ($data->auther_img && file_exists(public_path('auther/'.$data->auther_img))) {
+                unlink(public_path('auther/'.$data->auther_img));
             }
 
             $auther_image = $request->file('auther_img');
-            $auther_image_name = time() . '_' . $auther_image->getClientOriginalName();
+            $auther_image_name = time().'_'.$auther_image->getClientOriginalName();
             $auther_image->move(public_path('auther'), $auther_image_name);
             $data->auther_img = $auther_image_name;
         }
 
         $data->save();
 
-        return redirect('/show_book')->with('message', 'Book Updated Successfully');
+        return redirect('/show_book')->with('message', __('Book Updated Successfully'));
     }
 
     public function borrow_request()
     {
-        $data = Borrow::all();
+        $data = Borrow::with(['book', 'member', 'user'])->latest()->get();
 
-        $title = 'All Borrow Req';
+        $title = __('All Borrow Req');
 
         return view('admin.borrow_request', compact('data', 'title'));
     }
 
     public function approved_book($id)
     {
-        $data = Borrow::find($id);
+        DB::transaction(function () use ($id): void {
+            $borrow = Borrow::query()->lockForUpdate()->findOrFail($id);
 
-        $status = $data->status;
+            if ($borrow->status === 'Approved') {
+                return;
+            }
 
-        if ($status == 'Approved')
-        {
-            return redirect()->back();
-        }
-        else
-        {
-            $data->status = 'Approved';
-    
-            $data->save();
-    
-            $bookid = $data->book_id;
-    
-            $book = Book::find($bookid);
-    
-            $book_qty = $book->quantity - 1;
-    
-            $book->quantity = $book_qty;
-    
+            abort_unless(in_array($borrow->status, ['Applied', 'Pending'], true), 422);
+
+            $book = Book::query()->lockForUpdate()->findOrFail($borrow->book_id);
+            abort_unless((int) $book->quantity > 0, 422, 'Book is out of stock.');
+
+            $book->quantity = (int) $book->quantity - 1;
             $book->save();
-    
-            return redirect()->back();
-        }
+
+            $borrow->status = 'Approved';
+            $borrow->save();
+        });
+
+        return redirect()->back();
     }
 
     public function returned_book($id)
     {
-        $data = Borrow::find($id);
+        DB::transaction(function () use ($id): void {
+            $borrow = Borrow::query()->lockForUpdate()->findOrFail($id);
 
-        $status = $data->status;
+            if ($borrow->status === 'Returned') {
+                return;
+            }
 
-        if ($status == 'Returned')
-        {
-            return redirect()->back();
-        }
-        else
-        {
-            $data->status = 'Returned';
-    
-            $data->save();
-    
-            $bookid = $data->book_id;
-    
-            $book = Book::find($bookid);
-    
-            $book_qty = $book->quantity + 1;
-    
-            $book->quantity = $book_qty;
-    
+            abort_unless($borrow->status === 'Approved', 422);
+
+            $book = Book::query()->lockForUpdate()->findOrFail($borrow->book_id);
+            $book->quantity = (int) $book->quantity + 1;
             $book->save();
-    
-            return redirect()->back();
-        }
+
+            $borrow->status = 'Returned';
+            $borrow->save();
+        });
+
+        return redirect()->back();
     }
 
     public function rejected_book($id)
     {
-        $data = Borrow::find($id);
+        DB::transaction(function () use ($id): void {
+            $data = Borrow::query()->lockForUpdate()->findOrFail($id);
 
-        $data->status = 'Rejected';
+            if ($data->status === 'Rejected') {
+                return;
+            }
 
-        $data->save();
+            abort_unless(in_array($data->status, ['Applied', 'Pending'], true), 422);
+
+            $data->status = 'Rejected';
+            $data->save();
+        });
 
         return redirect()->back();
     }
 
     public function add_user()
     {
-        $title = 'Add User';
+        $title = __('Add User');
 
         return view('admin.add_user', compact('title'));
     }
@@ -337,7 +321,7 @@ class AdminController extends Controller
             'password' => 'required|min:6',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
-            'usertype' => 'required|string'
+            'usertype' => 'required|string',
         ]);
 
         $user = new User;
@@ -349,7 +333,7 @@ class AdminController extends Controller
         $user->usertype = $request->usertype;
         $user->save();
 
-        return redirect()->back()->with('message', 'User Added Successfully');
+        return redirect()->back()->with('message', __('User Added Successfully'));
     }
 
     public function show_user(Request $request)
@@ -365,7 +349,7 @@ class AdminController extends Controller
             $data = User::all();
         }
 
-        $title = 'All Users';
+        $title = __('All Users');
 
         return view('admin.show_user', compact('data', 'title'));
     }
@@ -375,46 +359,74 @@ class AdminController extends Controller
         $data = User::find($id);
         $data->delete();
 
-        return redirect()->back()->with('message', 'User Deleted Successfully');
+        return redirect()->back()->with('message', __('User Deleted Successfully'));
     }
 
     public function edit_user($id)
     {
-        $data = User::find($id);
+        $data = User::with('libraryMember')->findOrFail($id);
+        $members = LibraryMember::query()
+            ->whereNull('user_id')
+            ->orWhere('user_id', $data->id)
+            ->orderBy('name')
+            ->get();
 
-        $title = 'Edit Users';
+        $title = __('Edit Users');
 
-        return view('admin.edit_user', compact('data', 'title'));
+        return view('admin.edit_user', compact('data', 'members', 'title'));
     }
 
     public function update_user(Request $request, $id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
 
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $id,
+            'email' => 'required|email|unique:users,email,'.$id,
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
-            'usertype' => 'required|string'
+            'usertype' => 'required|in:user,admin,staff',
+            'member_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('library_members', 'id')->where(function ($query) use ($id): void {
+                    $query->whereNull('user_id')->orWhere('user_id', $id);
+                }),
+            ],
         ]);
 
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->phone = $request->phone;
-        $user->address = $request->address;
-        $user->usertype = $request->usertype;
-        $user->save();
+        DB::transaction(function () use ($request, $user): void {
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+            $user->usertype = $request->usertype;
+            $user->save();
 
-        return redirect('/show_user')->with('message', 'User Updated Successfully');
+            LibraryMember::query()->where('user_id', $user->id)->update(['user_id' => null]);
+
+            if ($request->filled('member_id')) {
+                $member = LibraryMember::query()
+                    ->whereKey($request->integer('member_id'))
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                abort_unless($member->user_id === null, 422, 'The library member is already linked to another account.');
+
+                $member->user_id = $user->id;
+                $member->save();
+            }
+        });
+
+        return redirect('/show_user')->with('message', __('User Updated Successfully'));
     }
 
     public function downloadQr($id)
     {
         $book = Book::findOrFail($id);
-        $bookUrl = url('book_details/' . $book->id);
+        $bookUrl = url('book_details/'.$book->id);
         $qr = QrCode::create($bookUrl)->setSize(200);
-        $writer = new PngWriter();
+        $writer = new PngWriter;
         $result = $writer->write($qr);
 
         return new Response(
@@ -430,11 +442,11 @@ class AdminController extends Controller
     public function generateAllQrPdf()
     {
         $books = Book::all();
-        $writer = new PngWriter();
+        $writer = new PngWriter;
         $qrData = [];
 
         foreach ($books as $book) {
-            $bookUrl = url('book_details/' . $book->id);
+            $bookUrl = url('book_details/'.$book->id);
             $qr = QrCode::create($bookUrl)->setSize(150)->setMargin(5);
             $result = $writer->write($qr);
             $qrBase64 = base64_encode($result->getString());
@@ -442,7 +454,7 @@ class AdminController extends Controller
             $qrData[] = [
                 'title' => $book->title,
                 'code' => $book->book_code,
-                'qr_base64' => $qrBase64
+                'qr_base64' => $qrBase64,
             ];
         }
 
