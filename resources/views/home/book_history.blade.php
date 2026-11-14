@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
   @include('home.css')
 
   <style type="text/css">
     .title {
-        color: #fff;
+        color: #34566f;
         padding: 10px 0;
-        font-size: 40px;
+        font-size: 34px;
         font-weight: bold;
         text-align: center;
-        text-transform: uppercase;
     }
 
     .history-table {
-        margin: 50px auto;
-        background-color: #1e1e1e;
-        color: #fff;
-        border-radius: 10px;
+        margin: 24px auto 50px;
+        background-color: #fff;
+        color: #334155;
+        border: 1px solid #e7eef5;
+        border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 0 20px rgba(0, 255, 170, 0.2);
+        box-shadow: 0 8px 24px rgba(67, 94, 120, 0.1);
     }
 
     .history-table table {
@@ -33,22 +33,27 @@
     }
 
     .history-table th {
-        background-color: #00cc99;
-        color: #fff;
-        font-size: 18px;
+        background-color: #c9eee4;
+        color: #244b4a;
+        font-size: 16px;
         font-weight: 600;
     }
 
     .history-table td {
-        background-color: #292929;
-        font-size: 16px;
+        background-color: #fff;
+        border-top: 1px solid #edf2f7;
+        font-size: 15px;
+    }
+
+    .history-table tbody tr:nth-child(even) td {
+        background-color: #f5f9ff;
     }
 
     .img_book {
         width: 80px;
         height: auto;
         border-radius: 5px;
-        border: 1px solid #555;
+        border: 1px solid #dce8f1;
     }
 
     @media screen and (max-width: 768px) {
@@ -69,19 +74,17 @@
             width: 45%;
             white-space: nowrap;
             font-weight: bold;
-            color: #ccc;
+            color: #59748a;
         }
 
-        .history-table td:nth-of-type(1)::before { content: "Book Name"; }
-        .history-table td:nth-of-type(2)::before { content: "Author Name"; }
-        .history-table td:nth-of-type(3)::before { content: "Book Status"; }
-        .history-table td:nth-of-type(4)::before { content: "Image"; }
-        .history-table td:nth-of-type(4)::before { content: "Cancel Request"; }
+        .history-table td::before {
+            content: attr(data-label);
+        }
     }
   </style>
 </head>
 
-<body style="background-color: #1e1e1e; color: #fff;">
+<body style="background-color: #fffaf0; color: #334155;">
 
   <div class="page-wrapper" style="min-height: 100vh; display: flex; flex-direction: column;">
   <!-- ***** Header Area Start ***** -->
@@ -98,43 +101,47 @@
   <div class="currently-market" style="flex: 1;">
     <div class="container">
       <div class="row">
-        <h1 class="title">My Borrow History</h1>
+        <h1 class="title">{{ __('My Borrow History') }}</h1>
 
         <div class="table-responsive history-table">
           <table>
             <thead>
               <tr>
-                <th>Book Name</th>
-                <th>Author Name</th>
-                <th>Book Status</th>
-                <th>Image</th>
-                <th>Cancel Request</th>
+                <th>{{ __('Book Name') }}</th>
+                <th>{{ __('Author Name') }}</th>
+                <th>{{ __('Book Status') }}</th>
+                <th>{{ __('Image') }}</th>
+                <th>{{ __('Cancel Request') }}</th>
               </tr>
             </thead>
             <tbody>
               @forelse($data as $data)
               <tr>
-                <td>{{ $data->book->title ?? '-' }}</td>
-                <td>{{ $data->book->auther_name ?? '-' }}</td>
-                <td>{{ $data->status }}</td>
-                <td>
-                  @if($data->book && $data->book->book_img)
-                    <img class="img_book" src="{{ asset('book/'.$data->book->book_img) }}" alt="Book Image">
+                <td data-label="{{ __('Book Name') }}">{{ $data->book->title ?? '-' }}</td>
+                <td data-label="{{ __('Author Name') }}">{{ $data->book->auther_name ?? '-' }}</td>
+                <td data-label="{{ __('Book Status') }}">{{ __($data->status) }}</td>
+                <td data-label="{{ __('Image') }}">
+                  @if($data->book)
+                    <img class="img_book" @if($data->book->book_image_url) src="{{ $data->book->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->book->id . '-' . $data->book->title }}" alt="{{ $data->book->title }}" loading="lazy" decoding="async">
                   @else
-                    <span>No image</span>
+                    <span>{{ __('No image') }}</span>
                   @endif
                 </td>
-                <td>
-                  @if($data->status == 'Applied')
-                    <a href="{{url('cancel_req', $data->id)}}" class="btn btn-warning">Cancel</a>
+                <td data-label="{{ __('Cancel Request') }}">
+                  @if(in_array($data->status, ['Applied', 'Pending'], true))
+                    <form method="POST" action="{{ route('cancel_req', $data->id) }}">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="btn btn-warning">{{ __('Cancel') }}</button>
+                    </form>
                   @else
-                    <span>Not Allowed</span>
+                    <span>{{ __('Not Allowed') }}</span>
                   @endif
                 </td>
               </tr>
               @empty
               <tr>
-                <td colspan="4" style="padding: 20px; text-align: center;">No borrow history found.</td>
+                <td colspan="5" style="padding: 20px; text-align: center;">{{ __('No borrow history found.') }}</td>
               </tr>
               @endforelse
             </tbody>

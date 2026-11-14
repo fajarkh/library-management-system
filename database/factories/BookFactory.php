@@ -75,14 +75,14 @@ class BookFactory extends Factory
         ];
 
         return [
-            'title' => $this->faker->randomElement($judulBuku) . ' ' . $this->faker->unique()->numberBetween(1, 999),
+            'title' => $this->faker->randomElement($judulBuku).' '.$this->faker->unique()->numberBetween(1, 999),
             'auther_name' => $this->faker->randomElement($penulis),
             'price' => $this->faker->numberBetween(50000, 200000),
             'description' => $this->faker->paragraphs(3, true),
             'quantity' => $this->faker->numberBetween(1, 20),
-            'book_img' => 'books/default-book.jpg',
-            'auther_img' => 'authors/default-author.jpg',
-            'book_code' => 'BK-' . strtoupper($this->faker->unique()->bothify('??####')),
+            'book_img' => null,
+            'auther_img' => null,
+            'book_code' => 'BK-'.strtoupper($this->faker->unique()->bothify('??####')),
             'category_id' => Category::inRandomOrder()->first()?->id ?? Category::factory(),
         ];
     }

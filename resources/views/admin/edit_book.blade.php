@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
   <head>
     @include('admin.css')
 
@@ -64,7 +64,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -73,7 +73,7 @@
           {{-- Validation Errors --}}
           @if ($errors->any())
             <div class="alert alert-danger">
-              <strong>There is an error:</strong>
+              <strong>{{ __('There is an error:') }}</strong>
               <ul class="mb-0">
                 @foreach ($errors->all() as $error)
                   <li>{{ $error }}</li>
@@ -84,39 +84,39 @@
 
           {{-- Card Form --}}
           <div class="card">
-            <h1>Update Book</h1>
+            <h1>{{ __('Update Book') }}</h1>
 
             <form action="{{ url('update_book', $data->id) }}" method="POST" enctype="multipart/form-data">
               @csrf
 
               <div class="mb-3">
-                <label>Book Title</label>
+                <label>{{ __('Book Title') }}</label>
                 <input type="text" name="title" value="{{ $data->title }}" class="form-control">
               </div>
 
               <div class="mb-3">
-                <label>Author Name</label>
+                <label>{{ __('Author Name') }}</label>
                 <input type="text" name="auther_name" value="{{ $data->auther_name }}" class="form-control">
               </div>
 
               <div class="row">
                 <div class="col-md-6 mb-3">
-                  <label>Price</label>
+                  <label>{{ __('Price') }}</label>
                   <input type="number" name="price" value="{{ $data->price }}" class="form-control">
                 </div>
                 <div class="col-md-6 mb-3">
-                  <label>Quantity</label>
+                  <label>{{ __('Quantity') }}</label>
                   <input type="number" name="quantity" value="{{ $data->quantity }}" class="form-control">
                 </div>
               </div>
 
               <div class="mb-3">
-                <label>Description</label>
+                <label>{{ __('Description') }}</label>
                 <textarea name="description" class="form-control" rows="3">{{ $data->description }}</textarea>
               </div>
 
               <div class="mb-3">
-                <label>Category</label>
+                <label>{{ __('Category') }}</label>
                 <select name="category" class="form-control">
                   <option value="{{ $data->category_id }}">{{ $data->category->cat_title }}</option>
                   @foreach($category as $cat)
@@ -127,27 +127,27 @@
 
               <div class="row">
                 <div class="col-md-6 mb-4 text-center">
-                  <label>Current Author Image</label>
+                  <label>{{ __('Current Author Image') }}</label>
                   <div>
-                    <img src="{{ asset('auther/' . $data->auther_img) }}" alt="Author Image" class="img-preview">
+                    <img @if($data->author_image_url) src="{{ $data->author_image_url }}" @endif data-image-fallback="author" data-image-seed="{{ 'author-' . $data->auther_name }}" alt="{{ $data->auther_name }}" class="img-preview">
                   </div>
-                  <label class="mt-2">Change Author Image</label>
+                  <label class="mt-2">{{ __('Change Author Image') }}</label>
                   <input type="file" name="auther_img" class="form-control">
                 </div>
 
                 <div class="col-md-6 mb-4 text-center">
-                  <label>Current Book Image</label>
+                  <label>{{ __('Current Book Image') }}</label>
                   <div>
-                    <img src="{{ asset('book/' . $data->book_img) }}" alt="Book Image" class="img-preview">
+                    <img @if($data->book_image_url) src="{{ $data->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->id . '-' . $data->title }}" alt="{{ $data->title }}" class="img-preview">
                   </div>
-                  <label class="mt-2">Change Book Image</label>
+                  <label class="mt-2">{{ __('Change Book Image') }}</label>
                   <input type="file" name="book_img" class="form-control">
                 </div>
               </div>
 
               <div class="text-center mt-4">
-                <input type="submit" value="Update Book" class="btn btn-info">
-                <a href="{{ url('show_book') }}" class="btn btn-outline-light">Cancel</a>
+                <input type="submit" value="{{ __('Update Book') }}" class="btn btn-info">
+                <a href="{{ url('show_book') }}" class="btn btn-outline-light">{{ __('Cancel') }}</a>
               </div>
             </form>
           </div>

@@ -62,7 +62,7 @@
                         <x-slot name="trigger">
                             @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
                                 <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
-                                    <img class="h-8 w-8 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
+                                    <img class="h-8 w-8 rounded-full object-cover" src="{{ Auth::user()->profile_photo_path ? Auth::user()->profile_photo_url : '' }}" data-image-fallback="avatar" data-image-seed="{{ 'user-' . Auth::id() . '-' . Auth::user()->name }}" alt="{{ Auth::user()->name }}" />
                                 </button>
                             @else
                                 <span class="inline-flex rounded-md">
@@ -83,10 +83,6 @@
                                 {{ __('Manage Account') }}
                             </div>
 
-                            <x-dropdown-link href="{{ route('profile.show') }}">
-                                {{ __('Profile') }}
-                            </x-dropdown-link>
-
                             @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
                                 <x-dropdown-link href="{{ route('api-tokens.index') }}">
                                     {{ __('API Tokens') }}
@@ -106,6 +102,9 @@
                             </form>
                         </x-slot>
                     </x-dropdown>
+                </div>
+                <div class="ms-3">
+                    @include('components.language-switcher')
                 </div>
             </div>
 
@@ -134,7 +133,7 @@
             <div class="flex items-center px-4">
                 @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
                     <div class="shrink-0 me-3">
-                        <img class="h-10 w-10 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
+                        <img class="h-10 w-10 rounded-full object-cover" src="{{ Auth::user()->profile_photo_path ? Auth::user()->profile_photo_url : '' }}" data-image-fallback="avatar" data-image-seed="{{ 'user-' . Auth::id() . '-' . Auth::user()->name }}" alt="{{ Auth::user()->name }}" />
                     </div>
                 @endif
 
@@ -145,11 +144,10 @@
             </div>
 
             <div class="mt-3 space-y-1">
+                <div class="px-4 py-2">
+                    @include('components.language-switcher')
+                </div>
                 <!-- Account Management -->
-                <x-responsive-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
-
                 @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
                     <x-responsive-nav-link href="{{ route('api-tokens.index') }}" :active="request()->routeIs('api-tokens.index')">
                         {{ __('API Tokens') }}

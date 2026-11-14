@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
   @include('admin.css')
   <style>
@@ -47,7 +47,7 @@
         @if(session()->has('message'))
           <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session()->get('message') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -56,8 +56,8 @@
         {{-- Add User Form --}}
         <div class="card mx-auto" style="max-width: 600px;">
           <div class="card-header d-flex justify-content-between align-items-center">
-            <h4 class="mb-0">Add New User</h4>
-            <a href="{{ url('show_user') }}" class="btn btn-sm btn-secondary">← Back</a>
+            <h4 class="mb-0">{{ __('Add New User') }}</h4>
+            <a href="{{ url('show_user') }}" class="btn btn-sm btn-secondary">← {{ __('Back') }}</a>
           </div>
 
           <div class="card-body">
@@ -65,41 +65,41 @@
               @csrf
 
               <div class="mb-3">
-                <label for="name">Name</label>
+                <label for="name">{{ __('Name') }}</label>
                 <input type="text" id="name" name="name" class="form-control" required>
               </div>
 
               <div class="mb-3">
-                <label for="email">Email</label>
+                <label for="email">{{ __('Email') }}</label>
                 <input type="email" id="email" name="email" class="form-control" required>
               </div>
 
               <div class="mb-3">
-                <label for="phone">Phone</label>
+                <label for="phone">{{ __('Phone') }}</label>
                 <input type="text" id="phone" name="phone" class="form-control">
               </div>
 
               <div class="mb-3">
-                <label for="address">Address</label>
+                <label for="address">{{ __('Address') }}</label>
                 <textarea id="address" name="address" class="form-control" rows="3"></textarea>
               </div>
 
               <div class="mb-3">
-                <label for="password">Password</label>
+                <label for="password">{{ __('Password') }}</label>
                 <input type="password" id="password" name="password" class="form-control" required>
               </div>
 
               <div class="mb-3">
-                <label for="usertype">User Type</label>
+                <label for="usertype">{{ __('User Type') }}</label>
                 <select id="usertype" name="usertype" class="form-control">
-                  <option value="user" selected>User</option>
-                  <option value="admin">Admin</option>
+                  <option value="user" selected>{{ __('User') }}</option>
+                  <option value="admin">{{ __('Admin') }}</option>
                 </select>
               </div>
 
               <div class="mt-4 text-center">
-                <button type="submit" class="btn btn-primary">Add User</button>
-                <a href="{{ url('show_user') }}" class="btn btn-outline-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">{{ __('Add User') }}</button>
+                <a href="{{ url('show_user') }}" class="btn btn-outline-light">{{ __('Cancel') }}</a>
               </div>
             </form>
           </div>

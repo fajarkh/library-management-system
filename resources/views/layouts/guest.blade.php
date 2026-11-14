@@ -20,6 +20,9 @@
     </head>
     <body>
         <div class="font-sans text-gray-900 antialiased">
+            <div class="fixed top-4 right-4 z-50">
+                @include('components.language-switcher')
+            </div>
             {{ $slot }}
         </div>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
   <head>
 
@@ -34,13 +34,13 @@
         <div class="col-lg-12">
           <div class="section-heading">
             <div class="line-dec"></div>
-            <h2>View Details <em>For Item</em> Here.</h2>
+            <h2>{{ __('View Details For Item Here.') }}</h2>
           </div>
         </div>
 
         <div class="col-lg-7">
           <div class="left-image">
-            <img src="{{ asset('book/' . $data->book_img) }}" alt="{{ $data->title }}" class="img-fluid rounded" style="max-width: 100%; height: auto; max-height: 400px; object-fit: contain;">
+            <img @if($data->book_image_url) src="{{ $data->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->id . '-' . $data->title }}" alt="{{ $data->title }}" class="img-fluid rounded" style="max-width: 100%; height: auto; max-height: 400px; object-fit: contain;">
 
           </div>
         </div>
@@ -49,31 +49,31 @@
           <h4>{{ $data->title }}</h4>
 
           <span class="author d-flex align-items-center mb-2">
-            <img src="{{ asset('auther/' . $data->auther_img) }}" alt="{{ $data->auther_name }}" style="max-width: 50px; border-radius: 50%; margin-right: 10px;">
+            <img @if($data->author_image_url) src="{{ $data->author_image_url }}" @endif data-image-fallback="author" data-image-seed="{{ 'author-' . $data->auther_name }}" alt="{{ $data->auther_name }}" loading="lazy" decoding="async" style="max-width: 50px; border-radius: 50%; margin-right: 10px;">
             <h6 class="mb-0">{{ $data->auther_name }}</h6>
           </span>
 
           <p class="book-description">{{ $data->description }}</p>
 
           <div class="qr-section mt-4 text-center">
-              <h5>📱 Scan this book's QR Code</h5>
+              <h5>{{ __("Scan this book's QR Code") }}</h5>
               <img src="data:image/png;base64,{{ $data->qr_base64 }}" 
-                  alt="QR Code {{ $data->title }}" 
+                  alt="{{ __('QR Code') }} {{ $data->title }}"
                   style="width:130px; border: 2px solid #ccc; border-radius: 10px; padding: 5px; background: #fff;">
               <p class="text-muted mt-2">
-                  Point your phone camera at this QR Code to open the book details page.
+                  {{ __('Point your phone camera at this QR Code to open the book details page.') }}
               </p>
           </div>
 
           <div class="row">
             <div class="col-6">
               <span class="bid">
-                Available<br><strong>{{ $data->quantity }}</strong><br>
+                {{ __('Available') }}<br><strong>{{ $data->quantity }}</strong><br>
               </span>
             </div>
             <div class="col-6">
               <span class="ends">
-                Total Quantity<br><strong>{{ $data->total_quantity ?? '-' }}</strong><br>
+                {{ __('Total Quantity') }}<br><strong>{{ $data->total_quantity ?? '-' }}</strong><br>
               </span>
             </div>
           </div>
@@ -82,12 +82,15 @@
           <div class="">
             @auth
               @if($data->quantity > 0)
-                <a class="btn btn-primary" href="{{ url('borrow_books', $data->id) }}">Apply to Borrow</a>
+                <form method="POST" action="{{ route('borrow_books', $data->id) }}">
+                  @csrf
+                  <button class="btn btn-primary" type="submit">{{ __('Apply to Borrow') }}</button>
+                </form>
               @else
-                <button class="btn btn-secondary" disabled>Out of Stock</button>
+                <button class="btn btn-secondary" disabled>{{ __('Out of Stock') }}</button>
               @endif
             @else
-              <a class="btn btn-secondary disabled" href="#" title="Please login first">Login to Borrow</a>
+              <a class="btn btn-secondary disabled" href="#" title="{{ __('Please login first') }}">{{ __('Login to Borrow') }}</a>
             @endauth
           </div>
 

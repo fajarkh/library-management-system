@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
   <head>
 
@@ -7,7 +7,7 @@
     <style type="text/css">
       .filters ul li a.active {
         color: #fff;
-        background-color: #7453fc;
+        background-color: #5b8def;
         border-radius: 20px;
         padding: 8px 15px;
       }
@@ -26,19 +26,54 @@
 
       .search-form .btn {
         border-radius: 0 30px 30px 0;
-        background-color: #7453fc;
+        background-color: #5b8def;
         border: none;
         font-weight: 500;
         transition: all 0.3s ease;
       }
 
       .search-form .btn:hover {
-        background-color: #5d3be0;
+        background-color: #4775d1;
       }
 
       .search-form .form-control:focus {
         box-shadow: none;
-        border-color: #7453fc;
+        border-color: #5b8def;
+      }
+
+      .currently-market {
+        background-color: #fffaf0;
+        color: #334155;
+        padding-bottom: 48px;
+      }
+
+      .currently-market .section-heading h2 {
+        color: #34566f;
+      }
+
+      .currently-market .item {
+        background: #fff;
+        border: 1px solid #e7eef5;
+        border-radius: 22px;
+        box-shadow: 0 8px 24px rgba(67, 94, 120, 0.1);
+      }
+
+      .currently-market .item .right-content h4,
+      .currently-market .item .right-content span,
+      .currently-market .item .right-content h6 {
+        color: #34495e;
+      }
+
+      .currently-market .filters ul li a.active {
+        background-color: #69bfa7;
+      }
+
+      .search-form .btn {
+        background-color: #69bfa7;
+      }
+
+      .search-form .btn:hover {
+        background-color: #4a9d86;
       }
     </style>
   </head>
@@ -62,7 +97,7 @@
         <div class="col-lg-6" style="margin-top: 100px;">
           <div class="section-heading">
             <div class="line-dec"></div>
-            <h2><em>Items</em> Currently In The Market.</h2>
+            <h2>{{ __('Items Currently In The Market.') }}</h2>
           </div>
         </div>
 
@@ -70,7 +105,7 @@
           <div class="filters">
             <ul>
               <li data-filter="*">
-                <a href="{{url('explore')}}" class="{{ request()->is('explore') ? 'active' : '' }}">All Books</a>
+                <a href="{{url('explore')}}" class="{{ request()->is('explore') ? 'active' : '' }}">{{ __('All Books') }}</a>
               </li>
 
               @foreach($category as $category)
@@ -90,11 +125,11 @@
           type="search" 
           name="search" 
           class="form-control form-control-lg shadow-sm" 
-          placeholder="Search for book title, author name..." 
-          aria-label="Search"
+          placeholder="{{ __('Search for book title, author name...') }}"
+          aria-label="{{ __('Search') }}"
         >
         <button class="btn btn-primary px-4" type="submit">
-          <i class="fa fa-search me-1"></i> Search
+          <i class="fa fa-search me-1"></i> {{ __('Search') }}
         </button>
       </div>
     </form>
@@ -107,28 +142,31 @@
             <div class="col-lg-6 currently-market-item all msc">
               <div class="item">
                 <div class="left-image">
-                  <img src="{{ asset('book/' . $data->book_img) }}" alt="" style="border-radius: 20px; min-width: 195px;">
+                  <img @if($data->book_image_url) src="{{ $data->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->id . '-' . $data->title }}" alt="{{ $data->title }}" loading="lazy" decoding="async" style="border-radius: 20px; min-width: 195px;">
                 </div>
                 <div class="right-content">
                   <h4>{{$data->title}}</h4>
                   <span class="author">
-                    <img src="{{ asset('auther/' . $data->auther_img) }}" alt="" style="max-width: 50px; border-radius: 50%;">
+                    <img @if($data->author_image_url) src="{{ $data->author_image_url }}" @endif data-image-fallback="author" data-image-seed="{{ 'author-' . $data->auther_name }}" alt="{{ $data->auther_name }}" loading="lazy" decoding="async" style="max-width: 50px; border-radius: 50%;">
                     <h6>{{$data->auther_name}}</h6>
                   </span>
                   <div class="line-dec"></div>
                   <span class="bid">
-                    Current Available<br><strong>{{$data->quantity}}</strong><br> 
+                    {{ __('Current Available') }}<br><strong>{{$data->quantity}}</strong><br>
                   </span>
 
                   <div class="text-button">
-                    <a href="{{url('book_details', $data->id)}}">View Book Details</a>
+                    <a href="{{url('book_details', $data->id)}}">{{ __('View Book Details') }}</a>
                   </div>
                   </br>
                   <div class="">
                     @auth
-                      <a class="btn btn-primary" href="{{ url('borrow_books', $data->id) }}">Apply to Borrow</a>
+                      <form method="POST" action="{{ route('borrow_books', $data->id) }}">
+                        @csrf
+                        <button class="btn btn-primary" type="submit">{{ __('Apply to Borrow') }}</button>
+                      </form>
                     @else
-                      <a class="btn btn-secondary disabled" href="#" title="Please login first">Login to Borrow</a>
+                      <a class="btn btn-secondary disabled" href="#" title="{{ __('Please login first') }}">{{ __('Login to Borrow') }}</a>
                     @endauth
                   </div>
                 </div>

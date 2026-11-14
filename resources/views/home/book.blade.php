@@ -4,16 +4,16 @@
         <div class="col-lg-6">
           <div class="section-heading">
             <div class="line-dec"></div>
-            <h2><em>Items</em> Currently In The Market.</h2>
+            <h2>{{ __('Items Currently In The Market.') }}</h2>
           </div>
         </div>
 
         <div class="col-lg-6">
           <div class="filters">
             <ul>
-              <li data-filter="*"  class="active">All Books</li>
-              <li data-filter=".msc">Popular</li>
-              <li data-filter=".dig">Latest</li>
+              <li data-filter="*" class="active">{{ __('All Books') }}</li>
+              <li data-filter=".msc">{{ __('Popular') }}</li>
+              <li data-filter=".dig">{{ __('Latest') }}</li>
               
             </ul>
           </div>
@@ -27,28 +27,31 @@
             <div class="col-lg-6 currently-market-item all msc">
               <div class="item">
                 <div class="left-image">
-                  <img src="{{ asset('book/' . $data->book_img) }}" alt="" style="border-radius: 20px; min-width: 195px;">
+                  <img @if($data->book_image_url) src="{{ $data->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->id . '-' . $data->title }}" alt="{{ $data->title }}" loading="lazy" decoding="async" style="border-radius: 20px; min-width: 195px;">
                 </div>
                 <div class="right-content">
                   <h4>{{$data->title}}</h4>
                   <span class="author">
-                    <img src="{{ asset('auther/' . $data->auther_img) }}" alt="" style="max-width: 50px; border-radius: 50%;">
+                    <img @if($data->author_image_url) src="{{ $data->author_image_url }}" @endif data-image-fallback="author" data-image-seed="{{ 'author-' . $data->auther_name }}" alt="{{ $data->auther_name }}" loading="lazy" decoding="async" style="max-width: 50px; border-radius: 50%;">
                     <h6>{{$data->auther_name}}</h6>
                   </span>
                   <div class="line-dec"></div>
                   <span class="bid">
-                    Current Available<br><strong>{{$data->quantity}}</strong><br> 
+                    {{ __('Current Available') }}<br><strong>{{$data->quantity}}</strong><br>
                   </span>
 
                   <div class="text-button">
-                    <a href="{{url('book_details', $data->id)}}">View Book Details</a>
+                    <a href="{{url('book_details', $data->id)}}">{{ __('View Book Details') }}</a>
                   </div>
                   </br>
                   <div class="">
                     @auth
-                      <a class="btn btn-primary" href="{{ url('borrow_books', $data->id) }}">Apply to Borrow</a>
+                      <form method="POST" action="{{ route('borrow_books', $data->id) }}">
+                        @csrf
+                        <button class="btn btn-primary" type="submit">{{ __('Apply to Borrow') }}</button>
+                      </form>
                     @else
-                      <a class="btn btn-secondary disabled" href="#" title="Please login first">Login to Borrow</a>
+                      <a class="btn btn-secondary disabled" href="#" title="{{ __('Please login first') }}">{{ __('Login to Borrow') }}</a>
                     @endauth
                   </div>
                 </div>

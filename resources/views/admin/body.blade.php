@@ -1,7 +1,7 @@
       <div class="page-content">
         <div class="page-header">
           <div class="container-fluid">
-            <h2 class="h5 no-margin-bottom">Dashboard</h2>
+            <h2 class="h5 no-margin-bottom">{{ __('Dashboard') }}</h2>
           </div>
         </div>
         <section class="no-padding-top no-padding-bottom">
@@ -11,7 +11,7 @@
                 <div class="statistic-block block">
                   <div class="progress-details d-flex align-items-end justify-content-between">
                     <div class="title">
-                      <div class="icon"><i class="icon-user-1"></i></div><strong>Total User</strong>
+                      <div class="icon"><i class="icon-user-1"></i></div><strong>{{ __('Total User') }}</strong>
                     </div>
                     <div class="number dashtext-1">{{ $user }}</div>
                   </div>
@@ -24,7 +24,7 @@
                 <div class="statistic-block block">
                   <div class="progress-details d-flex align-items-end justify-content-between">
                     <div class="title">
-                      <div class="icon"><i class="icon-contract"></i></div><strong>Total Books</strong>
+                      <div class="icon"><i class="icon-contract"></i></div><strong>{{ __('Total Books') }}</strong>
                     </div>
                     <div class="number dashtext-2">{{ $book }}</div>
                   </div>
@@ -37,7 +37,7 @@
                 <div class="statistic-block block">
                   <div class="progress-details d-flex align-items-end justify-content-between">
                     <div class="title">
-                      <div class="icon"><i class="icon-paper-and-pencil"></i></div><strong>Borrowed Books</strong>
+                      <div class="icon"><i class="icon-paper-and-pencil"></i></div><strong>{{ __('Borrowed Books') }}</strong>
                     </div>
                     <div class="number dashtext-3">{{ $borrow }}</div>
                   </div>
@@ -50,7 +50,7 @@
                 <div class="statistic-block block">
                   <div class="progress-details d-flex align-items-end justify-content-between">
                     <div class="title">
-                      <div class="icon"><i class="icon-writing-whiteboard"></i></div><strong>Returned Books</strong>
+                      <div class="icon"><i class="icon-writing-whiteboard"></i></div><strong>{{ __('Returned Books') }}</strong>
                     </div>
                     <div class="number dashtext-4">{{ $returned }}</div>
                   </div>

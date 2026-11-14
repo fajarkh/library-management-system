@@ -193,7 +193,19 @@
 	    var scrollPos = $(document).scrollTop();
 	    $('.nav a').each(function () {
 	        var currLink = $(this);
-	        var refElement = $(currLink.attr("href"));
+	        var href = currLink.attr("href");
+
+	        if (!href || href.charAt(0) !== "#" || href.length === 1) {
+	            return;
+	        }
+
+	        var targetElement = document.getElementById(href.substring(1));
+
+	        if (!targetElement) {
+	            return;
+	        }
+
+	        var refElement = $(targetElement);
 	        if (refElement.position().top <= scrollPos && refElement.position().top + refElement.height() > scrollPos) {
 	            $('.nav ul li a').removeClass("active");
 	            currLink.addClass("active");

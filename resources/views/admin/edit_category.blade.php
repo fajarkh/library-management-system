@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
   <head> 
     @include('admin.css')
     <style>
@@ -48,7 +48,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -57,8 +57,8 @@
           {{-- Update Category --}}
           <div class="card mx-auto" style="max-width: 600px;">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h4 class="mb-0">Update Category</h4>
-              <a href="{{ url('category_page') }}" class="btn btn-sm btn-secondary">← Back</a>
+              <h4 class="mb-0">{{ __('Update Category') }}</h4>
+              <a href="{{ url('category_page') }}" class="btn btn-sm btn-secondary">← {{ __('Back') }}</a>
             </div>
 
             <div class="card-body">
@@ -66,13 +66,13 @@
                 @csrf
 
                 <div class="mb-3">
-                  <label for="cat_name">Category Name</label>
+                  <label for="cat_name">{{ __('Category Name') }}</label>
                   <input type="text" name="cat_name" id="cat_name" class="form-control"
                          value="{{ $data->cat_title }}" required>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Save Changes</button>
-                <a href="{{ url('category_page') }}" class="btn btn-outline-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">{{ __('Save Changes') }}</button>
+                <a href="{{ url('category_page') }}" class="btn btn-outline-light">{{ __('Cancel') }}</a>
               </form>
             </div>
           </div>

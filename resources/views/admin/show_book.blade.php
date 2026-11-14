@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
   <head>
     @include('admin.css')
 
@@ -78,7 +78,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -87,10 +87,10 @@
           {{-- Book Table --}}
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h4 class="mb-0">All Books</h4>
+              <h4 class="mb-0">{{ __('All Books') }}</h4>
               <div>
-                <a href="{{ url('add_book') }}" class="btn btn-primary btn-sm">+ Add New Book</a>
-                <a href="{{ route('generateAllQrPdf') }}" class="btn btn-danger btn-sm ml-2">📄 Download All QR</a>
+                <a href="{{ url('add_book') }}" class="btn btn-primary btn-sm">+ {{ __('Add New Book') }}</a>
+                <a href="{{ route('generateAllQrPdf') }}" class="btn btn-danger btn-sm ml-2">📄 {{ __('Download All QR') }}</a>
               </div>
             </div>
 
@@ -98,16 +98,16 @@
               <table class="table table-bordered table-hover align-middle">
                 <thead>
                   <tr>
-                    <th>Book Title</th>
-                    <th>Author Name</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Description</th>
-                    <th>Category</th>
-                    <th>Author Image</th>
-                    <th>Book Image</th>
-                    <th>QR Code</th>
-                    <th>Actions</th>
+                    <th>{{ __('Book Title') }}</th>
+                    <th>{{ __('Author Name') }}</th>
+                    <th>{{ __('Price') }}</th>
+                    <th>{{ __('Quantity') }}</th>
+                    <th>{{ __('Description') }}</th>
+                    <th>{{ __('Category') }}</th>
+                    <th>{{ __('Author Image') }}</th>
+                    <th>{{ __('Book Image') }}</th>
+                    <th>{{ __('QR Code') }}</th>
+                    <th>{{ __('Actions') }}</th>
                   </tr>
                 </thead>
 
@@ -122,24 +122,24 @@
                       <td>{{ $b->category->cat_title ?? '-' }}</td>
 
                       <td>
-                        <img class="img_auther" src="{{ asset('auther/' . $b->auther_img) }}" alt="Author">
+                        <img class="img_auther" @if($b->author_image_url) src="{{ $b->author_image_url }}" @endif data-image-fallback="author" data-image-seed="{{ 'author-' . $b->auther_name }}" alt="{{ $b->auther_name }}" loading="lazy" decoding="async">
                       </td>
 
                       <td>
-                        <img class="img_book" src="{{ asset('book/' . $b->book_img) }}" alt="Book">
+                        <img class="img_book" @if($b->book_image_url) src="{{ $b->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $b->id . '-' . $b->title }}" alt="{{ $b->title }}" loading="lazy" decoding="async">
                       </td>
 
                       <td>
                         <img src="data:image/png;base64,{{ $b->qr_base64 }}" 
-                             alt="QR Code" 
+                             alt="{{ __('QR Code') }}"
                              style="width:80px; border:2px solid #444; background:#fff; border-radius:6px; padding:4px;">
                         <p class="mt-2 text-light"><strong>{{ $b->book_code }}</strong></p>
-                        <a href="{{ url('download-qr/' . $b->id) }}" class="btn btn-secondary btn-sm mt-2">Download QR</a>
+                        <a href="{{ url('download-qr/' . $b->id) }}" class="btn btn-secondary btn-sm mt-2">{{ __('Download QR') }}</a>
                       </td>
 
                       <td>
-                        <a href="{{ url('edit_book', $b->id) }}" class="btn btn-info btn-sm">Edit</a>
-                        <a href="{{ url('book_delete', $b->id) }}" onclick="confirmation(event)" class="btn btn-danger btn-sm">Delete</a>
+                        <a href="{{ url('edit_book', $b->id) }}" class="btn btn-info btn-sm">{{ __('Edit') }}</a>
+                        <a href="{{ url('book_delete', $b->id) }}" onclick="confirmation(event)" data-confirm-title="{{ __('Are you sure?') }}" data-confirm-text="{{ __('Once deleted, this book record cannot be recovered!') }}" class="btn btn-danger btn-sm">{{ __('Delete') }}</a>
                       </td>
                     </tr>
                   @endforeach
@@ -157,11 +157,12 @@
     <script>
       function confirmation(ev) {
         ev.preventDefault();
-        var urlToRedirect = ev.currentTarget.getAttribute('href');
+        var deleteLink = ev.currentTarget;
+        var urlToRedirect = deleteLink.getAttribute('href');
 
         swal({
-          title: "Are you sure?",
-          text: "Once deleted, this book record cannot be recovered!",
+          title: deleteLink.dataset.confirmTitle,
+          text: deleteLink.dataset.confirmText,
           icon: "warning",
           buttons: true,
           dangerMode: true,

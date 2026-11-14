@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
-    <title>All Book QR Codes</title>
+    <title>{{ __('All Book QR Codes') }}</title>
     <style>
         body {
             font-family: DejaVu Sans, sans-serif;
@@ -49,15 +49,15 @@
     </style>
 </head>
 <body>
-  <h2>📚 Books QR Code List</h2>
+  <h2>📚 {{ __('Books QR Code List') }}</h2>
   <p style="text-align:center; margin-bottom:20px;">
-    Each QR Code below represents a unique identifier for each book in the library system.
+    {{ __('Each QR Code below represents a unique identifier for each book in the library system.') }}
   </p>
 
   <div class="qr-container">
     @foreach($qrData as $data)
       <div class="qr-item">
-        <img src="data:image/png;base64,{{ $data['qr_base64'] }}" alt="QR Code">
+        <img src="data:image/png;base64,{{ $data['qr_base64'] }}" alt="{{ __('QR Code') }}">
         <div class="book-title">{{ $data['title'] }}</div>
         <div class="book-code">{{ $data['code'] }}</div>
       </div>

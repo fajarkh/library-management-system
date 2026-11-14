@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
   <head>
     @include('admin.css')
 
@@ -75,7 +75,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -84,13 +84,13 @@
           {{-- 🧍 All Users Table --}}
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h4 class="mb-0">All Users</h4>
+              <h4 class="mb-0">{{ __('All Users') }}</h4>
               
               <div class="d-flex align-items-center">
                 {{-- 🔍 Search Bar --}}
                 <form action="{{ url('show_user') }}" method="GET" class="search-bar d-flex align-items-center">
-                  <input type="text" name="search" placeholder="Search name or email..." value="{{ request('search') }}">
-                  <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                  <input type="text" name="search" placeholder="{{ __('Search name or email...') }}" value="{{ request('search') }}">
+                  <button type="submit" class="btn btn-primary btn-sm">{{ __('Search') }}</button>
                 </form>
               </div>
             </div>
@@ -99,12 +99,12 @@
               <table class="table table-bordered table-hover align-middle">
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Address</th>
-                    <th>User Type</th>
-                    <th>Actions</th>
+                    <th>{{ __('Name') }}</th>
+                    <th>{{ __('Email') }}</th>
+                    <th>{{ __('Phone') }}</th>
+                    <th>{{ __('Address') }}</th>
+                    <th>{{ __('User Type') }}</th>
+                    <th>{{ __('Actions') }}</th>
                   </tr>
                 </thead>
 
@@ -118,16 +118,16 @@
                       <td>{{ ucfirst($user->usertype) }}</td>
                       <td>
                         @if($user->usertype != 'admin')
-                          <a href="{{ url('edit_user', $user->id) }}" class="btn btn-info btn-sm">Edit</a>
-                          <a href="{{ url('delete_user', $user->id) }}" onclick="confirmation(event)" class="btn btn-danger btn-sm">Delete</a>
+                          <a href="{{ url('edit_user', $user->id) }}" class="btn btn-info btn-sm">{{ __('Edit') }}</a>
+                          <a href="{{ url('delete_user', $user->id) }}" onclick="confirmation(event)" class="btn btn-danger btn-sm">{{ __('Delete') }}</a>
                         @else
-                          <span class="text-muted">Admin</span>
+                          <span class="text-muted">{{ __('Admin') }}</span>
                         @endif
                       </td>
                     </tr>
                   @empty
                     <tr>
-                      <td colspan="6" class="text-center text-muted">No users found.</td>
+                      <td colspan="6" class="text-center text-muted">{{ __('No users found.') }}</td>
                     </tr>
                   @endforelse
                 </tbody>
@@ -148,7 +148,7 @@
 
         swal({
           title: "Are you sure?",
-          text: "Once deleted, this user cannot be restored!",
+          text: @json(__('Once deleted, this user cannot be restored!')),
           icon: "warning",
           buttons: true,
           dangerMode: true,
