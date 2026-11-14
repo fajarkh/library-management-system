@@ -1092,6 +1092,66 @@ Currently Market Style
   margin: 0 auto;
 }
 
+.currently-market .catalog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.currently-market .catalog-controls ul {
+  margin-bottom: 0;
+}
+
+.currently-market .catalog-controls li button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.currently-market .catalog-controls li a {
+  color: inherit;
+}
+
+.currently-market .catalog-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+}
+
+.currently-market .catalog-sort select {
+  max-width: 100%;
+  padding: 8px 32px 8px 12px;
+  border: 1px solid #d5dce3;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #334155;
+}
+
+.currently-market .catalog-grid {
+  column-count: 1;
+  column-gap: 30px;
+}
+
+.currently-market .catalog-grid-item {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 30px;
+  vertical-align: top;
+  break-inside: avoid;
+}
+
+@media (min-width: 992px) {
+  .currently-market .catalog-grid {
+    column-count: 2;
+  }
+}
+
 .currently-market .section-heading {
   text-align: left;
 }
@@ -2059,6 +2119,9 @@ body {
   .currently-market .filters {
     margin-bottom: 30px;
     margin-top: -30px;
+  }
+  .currently-market .catalog-controls {
+    justify-content: center;
   }
   .create-nft p {
     margin-right: 0px;

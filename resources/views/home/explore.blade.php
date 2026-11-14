@@ -91,7 +91,7 @@
     </div>
   @endif
 
-  <div class="currently-market">
+  <div class="currently-market" x-data="catalogGrid">
     <div class="container">
       <div class="row">
         <div class="col-lg-6" style="margin-top: 100px;">
@@ -102,19 +102,29 @@
         </div>
 
         <div class="col-lg-6" style="margin-top: 100px;">
-          <div class="filters">
+          <div class="filters catalog-controls">
             <ul>
-              <li data-filter="*">
-                <a href="{{url('explore')}}" class="{{ request()->is('explore') ? 'active' : '' }}">{{ __('All Books') }}</a>
+              <li>
+                <a href="{{ url('explore') }}" class="{{ request()->is('explore') ? 'active' : '' }}">{{ __('All Books') }}</a>
               </li>
-
               @foreach($category as $category)
-              <li data-filter="*">
-                <a href="{{url('cat_search', $category->id)}}" class="{{ request()->is('cat_search/'.$category->id) ? 'active' : '' }}">{{$category->cat_title}}</a>
-              </li> 
-              @endforeach     
-
+              <li>
+                <a href="{{ url('cat_search', $category->id) }}" class="{{ request()->is('cat_search/'.$category->id) ? 'active' : '' }}">{{ $category->cat_title }}</a>
+              </li>
+              @endforeach
             </ul>
+            <label class="catalog-sort">
+              <span>{{ __('Sort by') }}</span>
+              <select aria-label="{{ __('Sort books') }}" x-model="sortBy" @change="setSort($event.target.value)">
+                <option value="default">{{ __('Default order') }}</option>
+                <option value="latest">{{ __('Latest') }}</option>
+                <option value="title-asc">{{ __('Title A-Z') }}</option>
+                <option value="title-desc">{{ __('Title Z-A') }}</option>
+                <option value="author-asc">{{ __('Author A-Z') }}</option>
+                <option value="quantity-desc">{{ __('Available quantity (high to low)') }}</option>
+              </select>
+            </label>
+          </div>
         </div>
     </div>
 
@@ -134,12 +144,18 @@
       </div>
     </form>
 
-        <div class="col-lg-12">
-          <div class="row grid">
-
+    <div class="row">
+      <div class="col-lg-12">
+          <div class="catalog-grid" x-ref="grid">
           @foreach($data as $data)
-
-            <div class="col-lg-6 currently-market-item all msc">
+            <div
+              class="currently-market-item catalog-grid-item"
+              data-original-index="{{ $loop->index }}"
+              data-title="{{ $data->title }}"
+              data-author="{{ $data->auther_name }}"
+              data-quantity="{{ (int) $data->quantity }}"
+              data-created-at="{{ $data->created_at ? $data->created_at->getTimestamp() : 0 }}"
+            >
               <div class="item">
                 <div class="left-image">
                   <img @if($data->book_image_url) src="{{ $data->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->id . '-' . $data->title }}" alt="{{ $data->title }}" loading="lazy" decoding="async" style="border-radius: 20px; min-width: 195px;">
@@ -172,12 +188,10 @@
                 </div>
               </div>
             </div>
-
-            @endforeach
-            
+          @endforeach
           </div>
-        </div>
       </div>
+    </div>
     </div>
   </div>
 
@@ -189,11 +203,11 @@
   <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
   <script src="{{ asset('vendor/bootstrap/js/bootstrap.min.js') }}"></script>
 
-  <script src="{{ asset('assets/js/isotope.min.js') }}"></script>
   <script src="{{ asset('assets/js/owl-carousel.js') }}"></script>
   <script src="{{ asset('assets/js/tabs.js') }}"></script>
   <script src="{{ asset('assets/js/popup.js') }}"></script>
-  <script src="{{ asset('assets/js/custom.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v={{ filemtime(public_path('assets/js/custom.js')) }}"></script>
+  @livewireScripts
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {

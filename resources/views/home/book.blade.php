@@ -1,4 +1,4 @@
-  <div id="books" class="currently-market">
+  <div id="books" class="currently-market" x-data="catalogGrid">
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
@@ -9,22 +9,46 @@
         </div>
 
         <div class="col-lg-6">
-          <div class="filters">
+          <div class="filters catalog-controls">
             <ul>
-              <li data-filter="*" class="active">{{ __('All Books') }}</li>
-              <li data-filter=".msc">{{ __('Popular') }}</li>
-              <li data-filter=".dig">{{ __('Latest') }}</li>
-              
+              <li :class="{ active: activeFilter === 'all' }">
+                <button type="button" :aria-pressed="activeFilter === 'all'" @click="setFilter('all')">{{ __('All Books') }}</button>
+              </li>
+              <li :class="{ active: activeFilter === 'popular' }">
+                <button type="button" :aria-pressed="activeFilter === 'popular'" @click="setFilter('popular')">{{ __('Popular') }}</button>
+              </li>
+              <li :class="{ active: activeFilter === 'latest' }">
+                <button type="button" :aria-pressed="activeFilter === 'latest'" @click="setFilter('latest')">{{ __('Latest') }}</button>
+              </li>
             </ul>
+            <label class="catalog-sort">
+              <span>{{ __('Sort by') }}</span>
+              <select aria-label="{{ __('Sort books') }}" x-model="sortBy" @change="setSort($event.target.value)">
+                <option value="default">{{ __('Default order') }}</option>
+                <option value="latest">{{ __('Latest') }}</option>
+                <option value="title-asc">{{ __('Title A-Z') }}</option>
+                <option value="title-desc">{{ __('Title Z-A') }}</option>
+                <option value="author-asc">{{ __('Author A-Z') }}</option>
+                <option value="quantity-desc">{{ __('Available quantity (high to low)') }}</option>
+              </select>
+            </label>
           </div>
         </div>
 
         <div class="col-lg-12">
-          <div class="row grid">
-
+          <div class="catalog-grid" x-ref="grid">
           @foreach($data as $data)
-
-            <div class="col-lg-6 currently-market-item all msc">
+            <div
+              class="currently-market-item catalog-grid-item"
+              data-original-index="{{ $loop->index }}"
+              data-title="{{ $data->title }}"
+              data-author="{{ $data->auther_name }}"
+              data-quantity="{{ (int) $data->quantity }}"
+              data-created-at="{{ $data->created_at ? $data->created_at->getTimestamp() : 0 }}"
+              data-popular="true"
+              x-show="matchesFilter($el)"
+              x-transition.opacity.duration.200ms
+            >
               <div class="item">
                 <div class="left-image">
                   <img @if($data->book_image_url) src="{{ $data->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->id . '-' . $data->title }}" alt="{{ $data->title }}" loading="lazy" decoding="async" style="border-radius: 20px; min-width: 195px;">
@@ -57,9 +81,7 @@
                 </div>
               </div>
             </div>
-
-            @endforeach
-            
+          @endforeach
           </div>
         </div>
       </div>

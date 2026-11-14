@@ -1,3 +1,81 @@
+document.addEventListener('alpine:init', function () {
+	Alpine.data('catalogGrid', function () {
+		return {
+			activeFilter: 'all',
+			sortBy: 'default',
+			matchesFilter(item) {
+				return this.activeFilter !== 'popular' || item.dataset.popular === 'true';
+			},
+			setFilter(filter) {
+				this.activeFilter = filter;
+				this.sortBy = filter === 'latest' ? 'latest' : 'default';
+				this.sortBooks();
+			},
+			setSort(sortBy) {
+				this.sortBy = sortBy;
+				this.activeFilter = sortBy === 'latest' ? 'latest' : 'all';
+				this.sortBooks();
+			},
+			sortBooks() {
+				const grid = this.$refs.grid;
+				const items = Array.from(grid.children);
+				const oldPositions = new Map(items.map((item) => [item, item.getBoundingClientRect()]));
+				const originalIndex = (item) => Number(item.dataset.originalIndex);
+
+				items.sort((first, second) => {
+					let comparison = 0;
+
+					switch (this.sortBy) {
+						case 'title-asc':
+							comparison = first.dataset.title.localeCompare(second.dataset.title, undefined, { sensitivity: 'base' });
+							break;
+						case 'title-desc':
+							comparison = second.dataset.title.localeCompare(first.dataset.title, undefined, { sensitivity: 'base' });
+							break;
+						case 'author-asc':
+							comparison = first.dataset.author.localeCompare(second.dataset.author, undefined, { sensitivity: 'base' });
+							break;
+						case 'quantity-desc':
+							comparison = Number(second.dataset.quantity) - Number(first.dataset.quantity);
+							break;
+						case 'latest':
+							comparison = Number(second.dataset.createdAt) - Number(first.dataset.createdAt);
+							break;
+					}
+
+					return comparison || originalIndex(first) - originalIndex(second);
+				});
+
+				items.forEach((item) => grid.appendChild(item));
+
+				requestAnimationFrame(() => {
+					items.forEach((item) => {
+						const previousPosition = oldPositions.get(item);
+
+						if (!previousPosition || item.style.display === 'none' || typeof item.animate !== 'function') {
+							return;
+						}
+
+						const currentPosition = item.getBoundingClientRect();
+						const offsetX = previousPosition.left - currentPosition.left;
+						const offsetY = previousPosition.top - currentPosition.top;
+
+						if (offsetX !== 0 || offsetY !== 0) {
+							item.animate(
+								[
+									{ transform: `translate(${offsetX}px, ${offsetY}px)` },
+									{ transform: 'translate(0, 0)' },
+								],
+								{ duration: 250, easing: 'ease-out' }
+							);
+						}
+					});
+				});
+			},
+		};
+	});
+});
+
 (function ($) {
 	
 	"use strict";
@@ -22,24 +100,6 @@
 	  }
 	});
 	
-	$('.filters ul li').click(function(){
-        $('.filters ul li').removeClass('active');
-        $(this).addClass('active');
-          
-          var data = $(this).attr('data-filter');
-          $grid.isotope({
-            filter: data
-          })
-        });
-
-        var $grid = $(".grid").isotope({
-          	itemSelector: ".all",
-          	percentPosition: true,
-          	masonry: {
-            columnWidth: ".all"
-        }
-    })
-
 	var width = $(window).width();
 		$(window).resize(function() {
 			if (width > 992 && $(window).width() < 992) {
@@ -146,62 +206,52 @@
 
 
 	// Menu elevator animation
-	$('.scroll-to-section a[href*=\\#]:not([href=\\#])').on('click', function() {
-		if (location.pathname.replace(/^\//,'') == this.pathname.replace(/^\//,'') && location.hostname == this.hostname) {
-			var target = $(this.hash);
-			target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
-			if (target.length) {
-				var width = $(window).width();
-				if(width < 991) {
-					$('.menu-trigger').removeClass('active');
-					$('.header-area .nav').slideUp(200);	
-				}				
-				$('html,body').animate({
-					scrollTop: (target.offset().top) - 80
-				}, 700);
-				return false;
-			}
+	$('.scroll-to-section a[href]').on('click', function (event) {
+		var targetUrl = new URL(this.href, window.location.href);
+
+		if (
+			targetUrl.origin !== window.location.origin ||
+			targetUrl.pathname !== window.location.pathname ||
+			targetUrl.search !== window.location.search ||
+			!targetUrl.hash ||
+			targetUrl.hash === '#'
+		) {
+			return;
 		}
+
+		var targetElement = document.getElementById(targetUrl.hash.slice(1));
+
+		if (!targetElement) {
+			return;
+		}
+
+		event.preventDefault();
+
+		if ($(window).width() < 991) {
+			$('.menu-trigger').removeClass('active');
+			$('.header-area .nav').slideUp(200);
+		}
+
+		$('.scroll-to-section a').removeClass('active');
+		$(this).addClass('active');
+
+		$('html, body').stop().animate({
+			scrollTop: $(targetElement).offset().top - 80
+		}, 700, function () {
+			window.history.replaceState(null, '', targetUrl.hash);
+		});
 	});
 
-	$(document).ready(function () {
-	    $(document).on("scroll", onScroll);
-	    
-	    //smoothscroll
-	    $('.scroll-to-section a[href^="#"]').on('click', function (e) {
-	        e.preventDefault();
-	        $(document).off("scroll");
-	        
-	        $('.scroll-to-section a').each(function () {
-	            $(this).removeClass('active');
-	        })
-	        $(this).addClass('active');
-	      
-	        var target = this.hash,
-	        menu = target;
-	       	var target = $(this.hash);
-	        $('html, body').stop().animate({
-	            scrollTop: (target.offset().top) - 79
-	        }, 500, 'swing', function () {
-	            window.location.hash = target;
-	            $(document).on("scroll", onScroll);
-	        });
-	    });
-	});
+	$(document).on('scroll', onScroll);
 
 	function onScroll(event){
 	    var scrollPos = $(document).scrollTop();
-	    $('.nav a').each(function () {
+	    $('.nav a[href^="#"]').each(function () {
 	        var currLink = $(this);
-	        var href = currLink.attr("href");
+	        var targetId = this.hash.slice(1);
+	        var targetElement = document.getElementById(targetId);
 
-	        if (!href || href.charAt(0) !== "#" || href.length === 1) {
-	            return;
-	        }
-
-	        var targetElement = document.getElementById(href.substring(1));
-
-	        if (!targetElement) {
+	        if (!targetId || !targetElement) {
 	            return;
 	        }
 
