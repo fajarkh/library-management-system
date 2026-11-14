@@ -7,17 +7,22 @@ use App\Models\Borrow;
 use App\Models\Category;
 use App\Models\LibraryMember;
 use App\Models\User;
+use App\Traits\HandlesTableQueries;
 use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\RoundBlockSizeMode;
 use Endroid\QrCode\Writer\PngWriter;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
 class HomeController extends Controller
 {
+    use HandlesTableQueries;
+
     public function index()
     {
         $data = Book::all();
@@ -91,12 +96,12 @@ class HomeController extends Controller
         return redirect()->back()->with('message', __('A request is sent to admin to borrow this book.'));
     }
 
-    public function book_history()
+    public function book_history(Request $request): View|RedirectResponse
     {
         if (Auth::check()) {
             $user = User::query()->with('libraryMember')->findOrFail(Auth::id());
             $member = $user->libraryMember;
-            $data = Borrow::with('book')
+            $query = Borrow::query()->with('book')
                 ->where(function ($query) use ($user, $member): void {
                     $query->where('user_id', $user->id);
 
@@ -104,8 +109,18 @@ class HomeController extends Controller
                         $query->orWhere('member_id', $member->id);
                     }
                 })
-                ->latest()
-                ->get();
+                ->orderByDesc('id');
+
+            $data = $this->paginateTable(
+                $request,
+                $query,
+                ['book.title', 'book.auther_name', 'status'],
+                [
+                    'book_title' => 'book.title',
+                    'author' => 'book.auther_name',
+                    'status' => 'status',
+                ]
+            );
 
             $title = __('My History');
 

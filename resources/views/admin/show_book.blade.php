@@ -62,6 +62,22 @@
       .alert {
         margin-bottom: 20px;
       }
+
+      .table-vertical-scroll {
+        height: 60vh;
+        min-height: 45vh;
+        max-height: 60vh;
+        overflow: auto;
+      }
+
+      .table-filters {
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .table-filters .form-group {
+        margin-bottom: 0;
+      }
     </style>
   </head>
 
@@ -94,8 +110,22 @@
               </div>
             </div>
 
-            <div class="card-body table-responsive">
-              <table class="table table-bordered table-hover align-middle">
+            @include('components.table-filters', [
+              'filterFields' => [
+                'title' => __('Book Title'),
+                'author' => __('Author Name'),
+                'price' => __('Price'),
+                'quantity' => __('Quantity'),
+                'description' => __('Description'),
+                'category' => __('Category'),
+                'code' => __('Book Code'),
+              ],
+              'searchPlaceholder' => __('Search books...'),
+            ])
+
+            <div class="card-body">
+              <div class="table-responsive table-vertical-scroll">
+                <table class="table table-bordered table-hover align-middle">
                 <thead>
                   <tr>
                     <th>{{ __('Book Title') }}</th>
@@ -112,7 +142,7 @@
                 </thead>
 
                 <tbody>
-                  @foreach($book as $b)
+                  @forelse($book as $b)
                     <tr>
                       <td>{{ $b->title }}</td>
                       <td>{{ $b->auther_name }}</td>
@@ -142,9 +172,17 @@
                         <a href="{{ url('book_delete', $b->id) }}" onclick="confirmation(event)" data-confirm-title="{{ __('Are you sure?') }}" data-confirm-text="{{ __('Once deleted, this book record cannot be recovered!') }}" class="btn btn-danger btn-sm">{{ __('Delete') }}</a>
                       </td>
                     </tr>
-                  @endforeach
+                  @empty
+                    <tr>
+                      <td colspan="10" class="text-center">{{ __('No books found.') }}</td>
+                    </tr>
+                  @endforelse
                 </tbody>
-              </table>
+                </table>
+              </div>
+              <div class="pt-3">
+                {{ $book->links('pagination::bootstrap-4') }}
+              </div>
             </div>
           </div>
 

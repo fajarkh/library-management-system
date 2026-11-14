@@ -13,13 +13,25 @@
     }
 
     .history-table {
-        margin: 24px auto 50px;
+        height: 60vh;
+        min-height: 45vh;
+        max-height: 60vh;
+        margin: 24px auto 15px;
         background-color: #fff;
         color: #334155;
         border: 1px solid #e7eef5;
         border-radius: 18px;
-        overflow: hidden;
+        overflow: auto;
         box-shadow: 0 8px 24px rgba(67, 94, 120, 0.1);
+    }
+
+    .table-filters {
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .table-filters .form-group {
+        margin-bottom: 0;
     }
 
     .history-table table {
@@ -103,6 +115,15 @@
       <div class="row">
         <h1 class="title">{{ __('My Borrow History') }}</h1>
 
+        @include('components.table-filters', [
+          'filterFields' => [
+            'book_title' => __('Book Name'),
+            'author' => __('Author Name'),
+            'status' => __('Book Status'),
+          ],
+          'searchPlaceholder' => __('Search borrow history...'),
+        ])
+
         <div class="table-responsive history-table">
           <table>
             <thead>
@@ -115,21 +136,21 @@
               </tr>
             </thead>
             <tbody>
-              @forelse($data as $data)
+              @forelse($data as $borrow)
               <tr>
-                <td data-label="{{ __('Book Name') }}">{{ $data->book->title ?? '-' }}</td>
-                <td data-label="{{ __('Author Name') }}">{{ $data->book->auther_name ?? '-' }}</td>
-                <td data-label="{{ __('Book Status') }}">{{ __($data->status) }}</td>
+                <td data-label="{{ __('Book Name') }}">{{ $borrow->book->title ?? '-' }}</td>
+                <td data-label="{{ __('Author Name') }}">{{ $borrow->book->auther_name ?? '-' }}</td>
+                <td data-label="{{ __('Book Status') }}">{{ __($borrow->status) }}</td>
                 <td data-label="{{ __('Image') }}">
-                  @if($data->book)
-                    <img class="img_book" @if($data->book->book_image_url) src="{{ $data->book->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $data->book->id . '-' . $data->book->title }}" alt="{{ $data->book->title }}" loading="lazy" decoding="async">
+                  @if($borrow->book)
+                    <img class="img_book" @if($borrow->book->book_image_url) src="{{ $borrow->book->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $borrow->book->id . '-' . $borrow->book->title }}" alt="{{ $borrow->book->title }}" loading="lazy" decoding="async">
                   @else
                     <span>{{ __('No image') }}</span>
                   @endif
                 </td>
                 <td data-label="{{ __('Cancel Request') }}">
-                  @if(in_array($data->status, ['Applied', 'Pending'], true))
-                    <form method="POST" action="{{ route('cancel_req', $data->id) }}">
+                  @if(in_array($borrow->status, ['Applied', 'Pending'], true))
+                    <form method="POST" action="{{ route('cancel_req', $borrow->id) }}">
                       @csrf
                       @method('DELETE')
                       <button type="submit" class="btn btn-warning">{{ __('Cancel') }}</button>
@@ -147,6 +168,9 @@
             </tbody>
           </table>
         </div>
+        <div class="d-flex justify-content-center mb-5">
+          {{ $data->links('pagination::bootstrap-4') }}
+        </div>
 
       </div>
     </div>
@@ -158,11 +182,10 @@
   <script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
   <script src="{{ asset('vendor/bootstrap/js/bootstrap.min.js') }}"></script>
 
-  <script src="{{ asset('assets/js/isotope.min.js') }}"></script>
   <script src="{{ asset('assets/js/owl-carousel.js') }}"></script>
   <script src="{{ asset('assets/js/tabs.js') }}"></script>
   <script src="{{ asset('assets/js/popup.js') }}"></script>
-  <script src="{{ asset('assets/js/custom.js') }}"></script>
+  <script src="{{ asset('assets/js/custom.js') }}?v={{ filemtime(public_path('assets/js/custom.js')) }}"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {

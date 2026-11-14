@@ -7,9 +7,11 @@ use App\Models\Borrow;
 use App\Models\Category;
 use App\Models\LibraryMember;
 use App\Models\User;
+use App\Traits\HandlesTableQueries;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\PngWriter;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +20,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminController extends Controller
 {
+    use HandlesTableQueries;
+
     public function index()
     {
         if (Auth::id()) {
@@ -46,9 +50,14 @@ class AdminController extends Controller
         }
     }
 
-    public function category_page()
+    public function category_page(Request $request): View
     {
-        $data = Category::all();
+        $data = $this->paginateTable(
+            $request,
+            Category::query()->orderByDesc('id'),
+            ['cat_title'],
+            ['category' => 'cat_title']
+        );
 
         $title = __('All Category');
 
@@ -145,9 +154,22 @@ class AdminController extends Controller
         return redirect()->back()->with('message', __('Book Added Successfully'));
     }
 
-    public function show_book()
+    public function show_book(Request $request): View
     {
-        $book = Book::all();
+        $book = $this->paginateTable(
+            $request,
+            Book::query()->with('category')->orderByDesc('id'),
+            ['title', 'auther_name', 'price', 'quantity', 'description', 'book_code', 'category.cat_title'],
+            [
+                'title' => 'title',
+                'author' => 'auther_name',
+                'price' => 'price',
+                'quantity' => 'quantity',
+                'description' => 'description',
+                'category' => 'category.cat_title',
+                'code' => 'book_code',
+            ]
+        );
 
         $writer = new PngWriter;
 
@@ -233,9 +255,31 @@ class AdminController extends Controller
         return redirect('/show_book')->with('message', __('Book Updated Successfully'));
     }
 
-    public function borrow_request()
+    public function borrow_request(Request $request): View
     {
-        $data = Borrow::with(['book', 'member', 'user'])->latest()->get();
+        $data = $this->paginateTable(
+            $request,
+            Borrow::query()->with(['book', 'member.user', 'user'])->orderByDesc('id'),
+            [
+                'member.name',
+                'user.name',
+                'member.user.email',
+                'user.email',
+                'member.user.phone',
+                'user.phone',
+                'book.title',
+                'book.quantity',
+                'status',
+            ],
+            [
+                'name' => ['member.name', 'user.name'],
+                'email' => ['member.user.email', 'user.email'],
+                'phone' => ['member.user.phone', 'user.phone'],
+                'book_title' => 'book.title',
+                'quantity' => 'book.quantity',
+                'status' => 'status',
+            ]
+        );
 
         $title = __('All Borrow Req');
 
@@ -336,18 +380,20 @@ class AdminController extends Controller
         return redirect()->back()->with('message', __('User Added Successfully'));
     }
 
-    public function show_user(Request $request)
+    public function show_user(Request $request): View
     {
-        $search = $request->input('search');
-
-        if ($search) {
-            $data = User::where('name', 'LIKE', "%$search%")
-                ->orWhere('email', 'LIKE', "%$search%")
-                ->orWhere('phone', 'LIKE', "%$search%")
-                ->get();
-        } else {
-            $data = User::all();
-        }
+        $data = $this->paginateTable(
+            $request,
+            User::query()->orderByDesc('id'),
+            ['name', 'email', 'phone', 'address', 'usertype'],
+            [
+                'name' => 'name',
+                'email' => 'email',
+                'phone' => 'phone',
+                'address' => 'address',
+                'type' => 'usertype',
+            ]
+        );
 
         $title = __('All Users');
 

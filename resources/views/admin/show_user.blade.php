@@ -47,17 +47,20 @@
         margin-bottom: 20px;
       }
 
-      .search-bar input {
-        width: 220px;
-        padding: 5px 10px;
-        border-radius: 4px;
-        border: none;
-        outline: none;
+      .table-vertical-scroll {
+        height: 60vh;
+        min-height: 45vh;
+        max-height: 60vh;
+        overflow: auto;
       }
 
-      .search-bar button {
-        padding: 6px 10px;
-        margin-left: 5px;
+      .table-filters {
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .table-filters .form-group {
+        margin-bottom: 0;
       }
     </style>
   </head>
@@ -85,18 +88,22 @@
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
               <h4 class="mb-0">{{ __('All Users') }}</h4>
-              
-              <div class="d-flex align-items-center">
-                {{-- 🔍 Search Bar --}}
-                <form action="{{ url('show_user') }}" method="GET" class="search-bar d-flex align-items-center">
-                  <input type="text" name="search" placeholder="{{ __('Search name or email...') }}" value="{{ request('search') }}">
-                  <button type="submit" class="btn btn-primary btn-sm">{{ __('Search') }}</button>
-                </form>
-              </div>
             </div>
 
-            <div class="card-body table-responsive">
-              <table class="table table-bordered table-hover align-middle">
+            @include('components.table-filters', [
+              'filterFields' => [
+                'name' => __('Name'),
+                'email' => __('Email'),
+                'phone' => __('Phone'),
+                'address' => __('Address'),
+                'type' => __('User Type'),
+              ],
+              'searchPlaceholder' => __('Search users...'),
+            ])
+
+            <div class="card-body">
+              <div class="table-responsive table-vertical-scroll">
+                <table class="table table-bordered table-hover align-middle">
                 <thead>
                   <tr>
                     <th>{{ __('Name') }}</th>
@@ -131,7 +138,11 @@
                     </tr>
                   @endforelse
                 </tbody>
-              </table>
+                </table>
+              </div>
+              <div class="pt-3">
+                {{ $data->links('pagination::bootstrap-4') }}
+              </div>
             </div>
           </div>
 

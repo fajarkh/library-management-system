@@ -59,6 +59,22 @@
       .table > :not(caption) > * > * {
         background-color: transparent;
       }
+
+      .table-vertical-scroll {
+        height: 60vh;
+        min-height: 45vh;
+        max-height: 60vh;
+        overflow: auto;
+      }
+
+      .table-filters {
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .table-filters .form-group {
+        margin-bottom: 0;
+      }
     </style>
   </head>
   <body>
@@ -73,7 +89,18 @@
           <h1 class="page-title">{{ __('Borrow Request') }}</h1>
 
           <div class="card">
-            <div class="table-responsive">
+            @include('components.table-filters', [
+              'filterFields' => [
+                'name' => __('User Name'),
+                'email' => __('Email'),
+                'phone' => __('Phone'),
+                'book_title' => __('Book Title'),
+                'quantity' => __('Quantity'),
+                'status' => __('Status'),
+              ],
+              'searchPlaceholder' => __('Search borrow requests...'),
+            ])
+            <div class="table-responsive table-vertical-scroll">
               <table class="table table-hover align-middle">
                 <thead>
                   <tr>
@@ -88,7 +115,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  @foreach($data as $req)
+                  @forelse($data as $req)
                   <tr>
                     <td>{{ $req->member->name ?? $req->user->name ?? '-' }}</td>
                     <td>{{ $req->member->user->email ?? $req->user->email ?? '-' }}</td>
@@ -130,9 +157,16 @@
                       @endif
                     </td>
                   </tr>
-                  @endforeach
+                  @empty
+                    <tr>
+                      <td colspan="8" class="text-center">{{ __('No borrow requests found.') }}</td>
+                    </tr>
+                  @endforelse
                 </tbody>
               </table>
+            </div>
+            <div class="p-3">
+              {{ $data->links('pagination::bootstrap-4') }}
             </div>
           </div>
 

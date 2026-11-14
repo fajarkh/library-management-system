@@ -37,6 +37,22 @@
         border-radius: 6px;
         margin-right: 10px;
       }
+
+      .table-vertical-scroll {
+        height: 60vh;
+        min-height: 45vh;
+        max-height: 60vh;
+        overflow: auto;
+      }
+
+      .table-filters {
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .table-filters .form-group {
+        margin-bottom: 0;
+      }
     </style>
   </head>
 
@@ -81,8 +97,12 @@
             <div class="card-header">
               <h4 class="mb-0">{{ __('Category List') }}</h4>
             </div>
+            @include('components.table-filters', [
+              'filterFields' => ['category' => __('Category Name')],
+              'searchPlaceholder' => __('Search categories...'),
+            ])
             <div class="card-body p-0">
-              <div class="table-responsive">
+              <div class="table-responsive table-vertical-scroll">
                 <table class="table table-dark table-hover mb-0">
                   <thead>
                     <tr>
@@ -92,9 +112,9 @@
                     </tr>
                   </thead>
                   <tbody>
-                    @foreach($data as $key => $item)
+                    @forelse($data as $item)
                       <tr>
-                        <td>{{ $key + 1 }}</td>
+                        <td>{{ $data->firstItem() + $loop->index }}</td>
                         <td>{{ $item->cat_title }}</td>
                         <td>
                           <a class="btn btn-sm btn-info" href="{{ url('edit_category', $item->id) }}">
@@ -105,9 +125,16 @@
                           </a>
                         </td>
                       </tr>
-                    @endforeach
+                    @empty
+                      <tr>
+                        <td colspan="3" class="text-center">{{ __('No categories found.') }}</td>
+                      </tr>
+                    @endforelse
                   </tbody>
                 </table>
+              </div>
+              <div class="p-3">
+                {{ $data->links('pagination::bootstrap-4') }}
               </div>
             </div>
           </div>
