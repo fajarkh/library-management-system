@@ -33,7 +33,7 @@ class AdminController extends Controller
                 $borrow = Borrow::where('status', 'Approved')->count();
                 $returned = Borrow::where('status', 'Returned')->count();
 
-                $title = __('Admin Dashboard');
+                $title = __('admin.dashboard');
 
                 return view('admin.index', compact('user', 'book', 'borrow', 'returned', 'title'));
             } elseif ($user_type == 'user') {
@@ -41,7 +41,7 @@ class AdminController extends Controller
 
                 $category = Category::all();
 
-                $title = __('Home');
+                $title = __('general.home');
 
                 return view('home.index', compact('data', 'category', 'title'));
             } else {
@@ -59,7 +59,7 @@ class AdminController extends Controller
             ['category' => 'cat_title']
         );
 
-        $title = __('All Category');
+        $title = __('admin.category_list');
 
         return view('admin.category', compact('data', 'title'));
     }
@@ -72,7 +72,7 @@ class AdminController extends Controller
 
         $data->save();
 
-        return redirect()->back()->with('message', __('Category Added Successfully'));
+        return redirect()->back()->with('message', __('admin.category_added_successfully'));
     }
 
     public function cat_delete($id)
@@ -81,14 +81,14 @@ class AdminController extends Controller
 
         $data->delete();
 
-        return redirect()->back()->with('message', __('Category Deleted Successfully'));
+        return redirect()->back()->with('message', __('admin.category_deleted_successfully'));
     }
 
     public function edit_category($id)
     {
         $data = Category::find($id);
 
-        $title = __('Edit Category');
+        $title = __('admin.update_category');
 
         return view('admin.edit_category', compact('data', 'title'));
     }
@@ -101,14 +101,14 @@ class AdminController extends Controller
 
         $data->save();
 
-        return redirect('/category_page')->with('message', __('Category Update Successfully'));
+        return redirect('/category_page')->with('message', __('admin.category_updated_successfully'));
     }
 
     public function add_book()
     {
         $data = Category::all();
 
-        $title = __('Add Books');
+        $title = __('admin.add_new_book');
 
         return view('admin.add_book', compact('data', 'title'));
     }
@@ -151,7 +151,7 @@ class AdminController extends Controller
 
         $data->save();
 
-        return redirect()->back()->with('message', __('Book Added Successfully'));
+        return redirect()->back()->with('message', __('admin.book_added_successfully'));
     }
 
     public function show_book(Request $request): View
@@ -181,7 +181,7 @@ class AdminController extends Controller
             $b->qr_base64 = base64_encode($result->getString());
         }
 
-        $title = __('All Books');
+        $title = __('admin.all_books');
 
         return view('admin.show_book', compact('book', 'title'));
     }
@@ -192,7 +192,7 @@ class AdminController extends Controller
 
         $data->delete();
 
-        return redirect()->back()->with('message', __('Book Deleted Successfully'));
+        return redirect()->back()->with('message', __('admin.book_deleted_successfully'));
     }
 
     public function edit_book($id)
@@ -201,7 +201,7 @@ class AdminController extends Controller
 
         $category = Category::all();
 
-        $title = __('Edit Books');
+        $title = __('admin.update_book');
 
         return view('admin.edit_book', compact('data', 'category', 'title'));
     }
@@ -252,7 +252,7 @@ class AdminController extends Controller
 
         $data->save();
 
-        return redirect('/show_book')->with('message', __('Book Updated Successfully'));
+        return redirect('/show_book')->with('message', __('admin.book_updated_successfully'));
     }
 
     public function borrow_request(Request $request): View
@@ -281,7 +281,7 @@ class AdminController extends Controller
             ]
         );
 
-        $title = __('All Borrow Req');
+        $title = __('admin.borrow_requests');
 
         return view('admin.borrow_request', compact('data', 'title'));
     }
@@ -352,7 +352,7 @@ class AdminController extends Controller
 
     public function add_user()
     {
-        $title = __('Add User');
+        $title = __('admin.add_new_user');
 
         return view('admin.add_user', compact('title'));
     }
@@ -377,7 +377,7 @@ class AdminController extends Controller
         $user->usertype = $request->usertype;
         $user->save();
 
-        return redirect()->back()->with('message', __('User Added Successfully'));
+        return redirect()->back()->with('message', __('admin.user_added_successfully'));
     }
 
     public function show_user(Request $request): View
@@ -395,7 +395,7 @@ class AdminController extends Controller
             ]
         );
 
-        $title = __('All Users');
+        $title = __('admin.all_users');
 
         return view('admin.show_user', compact('data', 'title'));
     }
@@ -405,7 +405,7 @@ class AdminController extends Controller
         $data = User::find($id);
         $data->delete();
 
-        return redirect()->back()->with('message', __('User Deleted Successfully'));
+        return redirect()->back()->with('message', __('admin.user_deleted_successfully'));
     }
 
     public function edit_user($id)
@@ -417,7 +417,7 @@ class AdminController extends Controller
             ->orderBy('name')
             ->get();
 
-        $title = __('Edit Users');
+        $title = __('admin.edit_user');
 
         return view('admin.edit_user', compact('data', 'members', 'title'));
     }
@@ -464,7 +464,7 @@ class AdminController extends Controller
             }
         });
 
-        return redirect('/show_user')->with('message', __('User Updated Successfully'));
+        return redirect('/show_user')->with('message', __('admin.user_updated_successfully'));
     }
 
     public function downloadQr($id)

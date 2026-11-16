@@ -33,7 +33,7 @@ class HomeController extends Controller
 
         $category = Category::all();
 
-        $title = __('Home');
+        $title = __('general.home');
 
         return view('home.index', compact('data', 'category', 'title'));
     }
@@ -86,18 +86,18 @@ class HomeController extends Controller
         });
 
         if ($result === 'out_of_stock') {
-            return redirect()->back()->with('message', __('Book is already out of stock.'));
+            return redirect()->back()->with('message', __('book.out_of_stock_message'));
         }
 
         if ($result === 'inactive_member') {
-            return redirect()->back()->with('message', __('Your library membership is not active.'));
+            return redirect()->back()->with('message', __('book.membership_not_active'));
         }
 
         if ($result === 'existing_request') {
-            return redirect()->back()->with('message', __('You already have a pending or approved request for this book.'));
+            return redirect()->back()->with('message', __('book.already_have_pending_request'));
         }
 
-        return redirect()->back()->with('message', __('A request is sent to admin to borrow this book.'));
+        return redirect()->back()->with('message', __('book.request_sent_to_admin'));
     }
 
     public function book_history(Request $request): View|RedirectResponse
@@ -126,11 +126,11 @@ class HomeController extends Controller
                 ]
             );
 
-            $title = __('My History');
+            $title = __('book.my_borrow_history');
 
             return view('home.book_history', compact('data', 'title'));
         } else {
-            return redirect()->route('login')->with('message', __('Please login first.'));
+            return redirect()->route('login')->with('message', __('book.please_login_first_message'));
         }
     }
 
@@ -153,7 +153,7 @@ class HomeController extends Controller
             $data->delete();
         });
 
-        return redirect()->back()->with('message', __('Book Borrow request canceled successfully'));
+        return redirect()->back()->with('message', __('book.borrow_request_canceled'));
     }
 
     public function explore()
@@ -162,7 +162,7 @@ class HomeController extends Controller
 
         $data = Book::all();
 
-        $title = __('Explore Books');
+        $title = __('book.explore_top_books');
 
         return view('home.explore', compact('data', 'category', 'title'));
     }
@@ -175,7 +175,7 @@ class HomeController extends Controller
 
         $data = Book::where('title', 'LIKE', '%'.$search.'%')->orWhere('auther_name', 'LIKE', '%'.$search.'%')->get();
 
-        $title = __('Search');
+        $title = __('book.search');
 
         return view('home.explore', compact('data', 'category', 'title'));
     }
@@ -186,7 +186,7 @@ class HomeController extends Controller
 
         $data = Book::where('category_id', $id)->get();
 
-        $title = __('Category Search');
+        $title = __('book.browse_through_categories');
 
         return view('home.explore', compact('data', 'category', 'title'));
     }
@@ -196,7 +196,7 @@ class HomeController extends Controller
         $data = Book::find($id);
 
         if (! $data) {
-            return redirect()->back()->with('message', __('Book not found.'));
+            return redirect()->back()->with('message', __('book.book_not_found'));
         }
 
         $bookUrl = url('book_details/'.$data->id);
@@ -212,7 +212,7 @@ class HomeController extends Controller
         $result = $writer->write($qr);
         $data->qr_base64 = base64_encode($result->getString());
 
-        $title = __('Books Details');
+        $title = __('book.view_book_details');
 
         return view('home.book_details', compact('data', 'title'));
     }

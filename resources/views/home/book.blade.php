@@ -4,7 +4,7 @@
         <div class="col-lg-6">
           <div class="section-heading">
             <div class="line-dec"></div>
-            <h2>{{ __('Items Currently In The Market.') }}</h2>
+            <h2>{{ __('book.items_currently_in_market') }}</h2>
           </div>
         </div>
 
@@ -12,25 +12,25 @@
           <div class="filters catalog-controls">
             <ul>
               <li :class="{ active: activeFilter === 'all' }">
-                <button type="button" :aria-pressed="activeFilter === 'all'" @click="setFilter('all')">{{ __('All Books') }}</button>
+                <button type="button" :aria-pressed="activeFilter === 'all'" @click="setFilter('all')">{{ __('book.all_books') }}</button>
               </li>
               <li :class="{ active: activeFilter === 'popular' }">
-                <button type="button" :aria-pressed="activeFilter === 'popular'" @click="setFilter('popular')">{{ __('Popular') }}</button>
+                <button type="button" :aria-pressed="activeFilter === 'popular'" @click="setFilter('popular')">{{ __('book.popular') }}</button>
               </li>
               <li :class="{ active: activeFilter === 'latest' }">
-                <button type="button" :aria-pressed="activeFilter === 'latest'" @click="setFilter('latest')">{{ __('Latest') }}</button>
+                <button type="button" :aria-pressed="activeFilter === 'latest'" @click="setFilter('latest')">{{ __('book.latest') }}</button>
               </li>
             </ul>
             <label class="catalog-sort">
-              <span>{{ __('Sort by') }}</span>
-              <select aria-label="{{ __('Sort books') }}" x-model="sortBy" @change="setSort($event.target.value)">
-                <option value="default">{{ __('Default order') }}</option>
-                <option value="latest">{{ __('Latest') }}</option>
-                <option value="popular">{{ __('Most borrowed') }}</option>
-                <option value="title-asc">{{ __('Title A-Z') }}</option>
-                <option value="title-desc">{{ __('Title Z-A') }}</option>
-                <option value="author-asc">{{ __('Author A-Z') }}</option>
-                <option value="quantity-desc">{{ __('Available quantity (high to low)') }}</option>
+              <span>{{ __('book.sort_by') }}</span>
+              <select aria-label="{{ __('book.sort_books') }}" x-model="sortBy" @change="setSort($event.target.value)">
+                <option value="default">{{ __('book.default_order') }}</option>
+                <option value="latest">{{ __('book.latest') }}</option>
+                <option value="popular">{{ __('book.most_borrowed') }}</option>
+                <option value="title-asc">{{ __('book.title_a_z') }}</option>
+                <option value="title-desc">{{ __('book.title_z_a') }}</option>
+                <option value="author-asc">{{ __('book.author_a_z') }}</option>
+                <option value="quantity-desc">{{ __('book.available_quantity_high_to_low') }}</option>
               </select>
             </label>
           </div>
@@ -62,21 +62,21 @@
                   </span>
                   <div class="line-dec"></div>
                   <span class="bid">
-                    {{ __('Current Available') }}<br><strong>{{$data->quantity}}</strong><br>
+                    {{ __('book.current_available') }}<br><strong>{{$data->quantity}}</strong><br>
                   </span>
 
                   <div class="text-button">
-                    <a href="{{url('book_details', $data->id)}}">{{ __('View Book Details') }}</a>
+                    <a href="{{url('book_details', $data->id)}}">{{ __('book.view_book_details') }}</a>
                   </div>
                   </br>
                   <div class="">
                     @auth
                       <form method="POST" action="{{ route('borrow_books', $data->id) }}">
                         @csrf
-                        <button class="btn btn-primary" type="submit">{{ __('Apply to Borrow') }}</button>
+                        <button class="btn btn-primary" type="submit">{{ __('book.apply_to_borrow') }}</button>
                       </form>
                     @else
-                      <a class="btn btn-secondary disabled" href="#" title="{{ __('Please login first') }}">{{ __('Login to Borrow') }}</a>
+                      <a class="btn btn-secondary disabled" href="#" title="{{ __('book.please_login_first') }}">{{ __('book.login_to_borrow') }}</a>
                     @endauth
                   </div>
                 </div>

@@ -52,7 +52,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('general.close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -61,7 +61,7 @@
           {{-- Validation Errors --}}
           @if ($errors->any())
             <div class="alert alert-danger">
-              <strong>{{ __('There is an error:') }}</strong>
+              <strong>{{ __('admin.there_is_an_error') }}</strong>
               <ul class="mb-0">
                 @foreach ($errors->all() as $error)
                   <li>{{ $error }}</li>
@@ -73,8 +73,8 @@
           {{-- Add Book Form --}}
           <div class="card mx-auto" style="max-width: 800px;">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h4 class="mb-0">{{ __('Add New Book') }}</h4>
-              <a href="{{ url('show_book') }}" class="btn btn-sm btn-secondary">← {{ __('Back') }}</a>
+              <h4 class="mb-0">{{ __('admin.add_new_book') }}</h4>
+              <a href="{{ url('show_book') }}" class="btn btn-sm btn-secondary">← {{ __('general.back') }}</a>
             </div>
 
             <div class="card-body">
@@ -82,36 +82,36 @@
                 @csrf
 
                 <div class="mb-3">
-                  <label for="title">{{ __('Book Title') }}</label>
+                  <label for="title">{{ __('admin.book_title') }}</label>
                   <input type="text" id="title" name="title" class="form-control" required>
                 </div>
 
                 <div class="mb-3">
-                  <label for="auther_name">{{ __('Author Name') }}</label>
+                  <label for="auther_name">{{ __('admin.author_name') }}</label>
                   <input type="text" id="auther_name" name="auther_name" class="form-control" required>
                 </div>
 
                 <div class="row">
                   <div class="col-md-6 mb-3">
-                    <label for="price">{{ __('Price') }}</label>
+                    <label for="price">{{ __('admin.price') }}</label>
                     <input type="number" id="price" name="price" class="form-control" required>
                   </div>
 
                   <div class="col-md-6 mb-3">
-                    <label for="quantity">{{ __('Quantity') }}</label>
+                    <label for="quantity">{{ __('admin.quantity') }}</label>
                     <input type="number" id="quantity" name="quantity" class="form-control" required>
                   </div>
                 </div>
 
                 <div class="mb-3">
-                  <label for="description">{{ __('Description') }}</label>
+                  <label for="description">{{ __('admin.description') }}</label>
                   <textarea id="description" name="description" class="form-control" rows="4"></textarea>
                 </div>
 
                 <div class="mb-3">
-                  <label for="category">{{ __('Category') }}</label>
+                  <label for="category">{{ __('admin.category') }}</label>
                   <select id="category" name="category" class="form-control" required>
-                    <option value="">{{ __('Select a Category') }}</option>
+                    <option value="">{{ __('admin.select_a_category') }}</option>
                     @foreach($data as $category)
                       <option value="{{ $category->id }}">{{ $category->cat_title }}</option>
                     @endforeach
@@ -120,19 +120,19 @@
 
                 <div class="row">
                   <div class="col-md-6 mb-3">
-                    <label for="book_img">{{ __('Book Image') }}</label>
+                    <label for="book_img">{{ __('admin.book_image') }}</label>
                     <input type="file" id="book_img" name="book_img" class="form-control" accept="image/*" required>
                   </div>
 
                   <div class="col-md-6 mb-3">
-                    <label for="auther_img">{{ __('Author Image') }}</label>
+                    <label for="auther_img">{{ __('admin.author_image') }}</label>
                     <input type="file" id="auther_img" name="auther_img" class="form-control" accept="image/*">
                   </div>
                 </div>
 
                 <div class="mt-4">
-                  <button type="submit" class="btn btn-primary">{{ __('Add Book') }}</button>
-                  <a href="{{ url('show_book') }}" class="btn btn-outline-light">{{ __('Cancel') }}</a>
+                  <button type="submit" class="btn btn-primary">{{ __('admin.add_new_book') }}</button>
+                  <a href="{{ url('show_book') }}" class="btn btn-outline-light">{{ __('general.cancel') }}</a>
                 </div>
               </form>
             </div>

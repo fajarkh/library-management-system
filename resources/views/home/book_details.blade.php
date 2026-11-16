@@ -34,7 +34,7 @@
         <div class="col-lg-12">
           <div class="section-heading">
             <div class="line-dec"></div>
-            <h2>{{ __('View Details For Item Here.') }}</h2>
+            <h2>{{ __('book.view_details_for_item') }}</h2>
           </div>
         </div>
 
@@ -56,24 +56,24 @@
           <p class="book-description">{{ $data->description }}</p>
 
           <div class="qr-section mt-4 text-center">
-              <h5>{{ __("Scan this book's QR Code") }}</h5>
+              <h5>{{ __('book.scan_qr_code') }}</h5>
               <img src="data:image/png;base64,{{ $data->qr_base64 }}" 
-                  alt="{{ __('QR Code') }} {{ $data->title }}"
+                  alt="{{ __('general.qr_code') }} {{ $data->title }}"
                   style="width:130px; border: 2px solid #ccc; border-radius: 10px; padding: 5px; background: #fff;">
               <p class="text-muted mt-2">
-                  {{ __('Point your phone camera at this QR Code to open the book details page.') }}
+                  {{ __('book.point_camera_at_qr') }}
               </p>
           </div>
 
           <div class="row">
             <div class="col-6">
               <span class="bid">
-                {{ __('Available') }}<br><strong>{{ $data->quantity }}</strong><br>
+                {{ __('book.available') }}<br><strong>{{ $data->quantity }}</strong><br>
               </span>
             </div>
             <div class="col-6">
               <span class="ends">
-                {{ __('Total Quantity') }}<br><strong>{{ $data->total_quantity ?? '-' }}</strong><br>
+                {{ __('book.total_quantity') }}<br><strong>{{ $data->total_quantity ?? '-' }}</strong><br>
               </span>
             </div>
           </div>
@@ -84,13 +84,13 @@
               @if($data->quantity > 0)
                 <form method="POST" action="{{ route('borrow_books', $data->id) }}">
                   @csrf
-                  <button class="btn btn-primary" type="submit">{{ __('Apply to Borrow') }}</button>
+                  <button class="btn btn-primary" type="submit">{{ __('book.apply_to_borrow') }}</button>
                 </form>
               @else
-                <button class="btn btn-secondary" disabled>{{ __('Out of Stock') }}</button>
+                <button class="btn btn-secondary" disabled>{{ __('book.out_of_stock') }}</button>
               @endif
             @else
-              <a class="btn btn-secondary disabled" href="#" title="{{ __('Please login first') }}">{{ __('Login to Borrow') }}</a>
+              <a class="btn btn-secondary disabled" href="#" title="{{ __('book.please_login_first') }}">{{ __('book.login_to_borrow') }}</a>
             @endauth
           </div>
 

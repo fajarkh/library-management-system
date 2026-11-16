@@ -113,56 +113,56 @@
   <div class="currently-market" style="flex: 1;">
     <div class="container">
       <div class="row">
-        <h1 class="title">{{ __('My Borrow History') }}</h1>
+        <h1 class="title">{{ __('book.my_borrow_history') }}</h1>
 
         @include('components.table-filters', [
           'filterFields' => [
-            'book_title' => __('Book Name'),
-            'author' => __('Author Name'),
-            'status' => __('Book Status'),
+            'book_title' => __('book.book_name'),
+            'author' => __('book.author_name'),
+            'status' => __('book.book_status'),
           ],
-          'searchPlaceholder' => __('Search borrow history...'),
+          'searchPlaceholder' => __('book.search_borrow_history'),
         ])
 
         <div class="table-responsive history-table">
           <table>
             <thead>
               <tr>
-                <th>{{ __('Book Name') }}</th>
-                <th>{{ __('Author Name') }}</th>
-                <th>{{ __('Book Status') }}</th>
-                <th>{{ __('Image') }}</th>
-                <th>{{ __('Cancel Request') }}</th>
+                <th>{{ __('book.book_name') }}</th>
+                <th>{{ __('book.author_name') }}</th>
+                <th>{{ __('book.book_status') }}</th>
+                <th>{{ __('book.image') }}</th>
+                <th>{{ __('book.cancel_request') }}</th>
               </tr>
             </thead>
             <tbody>
               @forelse($data as $borrow)
               <tr>
-                <td data-label="{{ __('Book Name') }}">{{ $borrow->book->title ?? '-' }}</td>
-                <td data-label="{{ __('Author Name') }}">{{ $borrow->book->auther_name ?? '-' }}</td>
-                <td data-label="{{ __('Book Status') }}">{{ __($borrow->status) }}</td>
-                <td data-label="{{ __('Image') }}">
+                <td data-label="{{ __('book.book_name') }}">{{ $borrow->book->title ?? '-' }}</td>
+                <td data-label="{{ __('book.author_name') }}">{{ $borrow->book->auther_name ?? '-' }}</td>
+                <td data-label="{{ __('book.book_status') }}">{{ __($borrow->status) }}</td>
+                <td data-label="{{ __('book.image') }}">
                   @if($borrow->book)
                     <img class="img_book" @if($borrow->book->book_image_url) src="{{ $borrow->book->book_image_url }}" @endif data-image-fallback="book" data-image-seed="{{ 'book-' . $borrow->book->id . '-' . $borrow->book->title }}" alt="{{ $borrow->book->title }}" loading="lazy" decoding="async">
                   @else
-                    <span>{{ __('No image') }}</span>
+                    <span>{{ __('book.no_image') }}</span>
                   @endif
                 </td>
-                <td data-label="{{ __('Cancel Request') }}">
+                <td data-label="{{ __('book.cancel_request') }}">
                   @if(in_array($borrow->status, ['Applied', 'Pending'], true))
                     <form method="POST" action="{{ route('cancel_req', $borrow->id) }}">
                       @csrf
                       @method('DELETE')
-                      <button type="submit" class="btn btn-warning">{{ __('Cancel') }}</button>
+                      <button type="submit" class="btn btn-warning">{{ __('general.cancel') }}</button>
                     </form>
                   @else
-                    <span>{{ __('Not Allowed') }}</span>
+                    <span>{{ __('book.not_allowed') }}</span>
                   @endif
                 </td>
               </tr>
               @empty
               <tr>
-                <td colspan="5" style="padding: 20px; text-align: center;">{{ __('No borrow history found.') }}</td>
+                <td colspan="5" style="padding: 20px; text-align: center;">{{ __('book.no_borrow_history_found') }}</td>
               </tr>
               @endforelse
             </tbody>

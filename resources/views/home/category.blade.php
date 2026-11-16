@@ -7,7 +7,7 @@
             <div class="col-lg-12">
               <div class="section-heading">
                 <div class="line-dec"></div>
-                <h2>{{ __('Browse Through Book Categories Here.') }}</h2>
+                <h2>{{ __('book.browse_through_categories') }}</h2>
               </div>
             </div>
 
@@ -19,7 +19,7 @@
                 </div>
                 <h4>{{ $category->cat_title }}</h4>
                 <div class="text-button">
-                  <a href="{{ url('cat_search', $category->id) }}">{{ __('View Books') }}</a>
+                  <a href="{{ url('cat_search', $category->id) }}">{{ __('book.view_books_in_category') }}</a>
                 </div>
               </div>
             </div>
