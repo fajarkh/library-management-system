@@ -7,6 +7,9 @@ return [
     |--------------------------------------------------------------------------
     */
     
+    // System
+    'app_name' => 'Perpustakaan Digital SDN 035 Kota Bangun',
+    
     // Login
     'login' => 'Masuk',
     'log_in' => 'Masuk',
