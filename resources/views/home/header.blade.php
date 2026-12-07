@@ -18,8 +18,8 @@
             <div class="col-12">
                 <nav class="main-nav">
                     <!-- ***** Logo Start ***** -->
-                    <a href="{{ Auth::check() ? url('/home') : url('/') }}" class="logo">
-                        <img src="{{ asset('images/logo.png') }}" alt="">
+                    <a href="{{ Auth::check() ? url('/home') : url('/') }}" class="logo w-100">
+                        <img class="w-100" src="{{ asset('images/logo.png') }}"  alt="">
                     </a>
                     <!-- ***** Logo End ***** -->
                     <!-- ***** Menu Start ***** -->
@@ -51,12 +51,10 @@
                             </li>
                           @else
                               <li><a href="{{ route('login') }}" class="{{ request()->is('login') ? 'active' : '' }}">{{ __('general.log_in') }}</a></li>
-
-                              @if (Route::has('register'))
+                              {{-- @if (Route::has('register'))
                                   <li><a href="{{ route('register') }}" class="{{ request()->is('register') ? 'active' : '' }}">{{ __('general.register') }}</a></li>
-                              @endif
+                              @endif --}}
                           @endauth
-
                       @endif
 
                         <li class="language-switcher-item">@include('components.language-switcher')</li>

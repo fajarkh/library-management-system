@@ -18,7 +18,7 @@ return [
     'categories' => 'Kategori',
     'my_history' => 'Riwayat Pinjam',
     'menu' => 'Menu',
-    'copyright' => 'Perpustakaan Digital. Hak cipta dilindungi.',
+    'copyright' => 'Perpustakaan Digital SDN 035 Kota Bangun.',
     'browse_categories' => 'Yuk, cari buku berdasarkan kategori!',
     'view_books' => 'Lihat Buku',
     
