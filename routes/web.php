@@ -76,6 +76,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // GENERATE ALL QR CODE
     Route::get('/generate-all-qr-pdf', [AdminController::class, 'generateAllQrPdf'])->name('generateAllQrPdf');
+
+    // BOOK IMPORT
+    Route::get('/download-book-template', [AdminController::class, 'downloadBookTemplate'])->name('downloadBookTemplate');
+    Route::post('/import-books', [AdminController::class, 'importBooks'])->name('importBooks');
 });
 
 Route::middleware('auth')->group(function () {
