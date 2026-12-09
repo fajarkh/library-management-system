@@ -102,11 +102,12 @@
 
           {{-- Book Table --}}
           <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
               <h4 class="mb-0">{{ __('admin.all_books') }}</h4>
               <div>
                 <a href="{{ url('add_book') }}" class="btn btn-primary btn-sm">+ {{ __('admin.add_new_book') }}</a>
                 <a href="{{ route('generateAllQrPdf') }}" class="btn btn-danger btn-sm ml-2">📄 {{ __('admin.download_all_qr') }}</a>
+                <button type="button" class="btn btn-warning btn-sm ml-2" data-toggle="modal" data-target="#importModal">{{ __('admin.import_books') }}</button>
               </div>
             </div>
 
@@ -182,6 +183,44 @@
               </div>
               <div class="pt-3">
                 {{ $book->links('pagination::bootstrap-4') }}
+              </div>
+            </div>
+          </div>
+
+          {{-- Import Modal --}}
+          <div class="modal fade" id="importModal" tabindex="-1" role="dialog" aria-labelledby="importModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+              <div class="modal-content" style="background: #2f333e; color: #fff;">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="importModalLabel">{{ __('admin.import_books') }}</h5>
+                  <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <form action="{{ route('importBooks') }}" method="POST" enctype="multipart/form-data">
+                  @csrf
+                  <div class="modal-body">
+                    <div class="form-group">
+                      <label for="import_file">{{ __('admin.select_excel_file') }}</label>
+                      <input type="file" class="form-control-file" id="import_file" name="file" accept=".xlsx,.xls,.csv" required>
+                      <small class="form-text text-muted"><a href="{{ route('downloadBookTemplate') }}" class="text-white">{{ __('admin.download_template') }}</a></small>
+                    </div>
+                    <div class="alert alert-info mt-3" role="alert">
+                      <strong>{{ __('admin.import_instructions') }}:</strong>
+                      <ul class="mb-0 mt-2">
+                        <li>{{ __('admin.instruction_1') }}</li>
+                        <li>{{ __('admin.instruction_2') }}</li>
+                        <li>{{ __('admin.instruction_3') }}</li>
+                        <li>{{ __('admin.instruction_4') }}</li>
+                        <li>{{ __('admin.instruction_5') }}</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('general.cancel') }}</button>
+                    <button type="submit" class="btn btn-warning">{{ __('admin.import_books') }}</button>
+                  </div>
+                </form>
               </div>
             </div>
           </div>
