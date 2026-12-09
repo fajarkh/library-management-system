@@ -6,14 +6,14 @@ return [
     | Admin Panel Language Lines
     |--------------------------------------------------------------------------
     */
-    
+
     // Dashboard
     'dashboard' => 'Beranda Admin',
     'total_users' => 'Total User',
     'total_books' => 'Total Books',
     'borrowed_books' => 'Borrowed Books',
     'returned_books' => 'Returned Books',
-    
+
     // Navigation
     'main' => 'Main',
     'home' => 'Home',
@@ -27,7 +27,7 @@ return [
     'add_user' => 'Add User',
     'show_users' => 'Show Users',
     'management_system' => 'Management System',
-    
+
     // Common Actions
     'add' => 'Tambah',
     'add_new' => 'Tambah Baru',
@@ -49,7 +49,7 @@ return [
     'approve' => 'Setujui',
     'reject' => 'Tolak',
     'returned' => 'Kembalikan',
-    
+
     // Book Management
     'all_books' => 'Semua Buku',
     'add_new_book' => 'Tambah Buku Baru',
@@ -77,7 +77,7 @@ return [
     'book_deleted_successfully' => 'Buku berhasil dihapus.',
     'are_you_sure' => 'Apakah Anda yakin?',
     'once_deleted_book_cannot_recover' => 'Setelah dihapus, data buku ini tidak dapat dikembalikan!',
-    
+
     // Category Management
     'add_new_category' => 'Tambah Kategori Baru',
     'category_list' => 'Daftar Kategori',
@@ -89,7 +89,7 @@ return [
     'category_added_successfully' => 'Kategori berhasil ditambahkan.',
     'category_updated_successfully' => 'Kategori berhasil diupdate.',
     'category_deleted_successfully' => 'Kategori berhasil dihapus.',
-    
+
     // User Management
     'all_users' => 'Semua User',
     'add_new_user' => 'Tambah User Baru',
@@ -110,7 +110,7 @@ return [
     'user_added_successfully' => 'User berhasil ditambahkan.',
     'user_updated_successfully' => 'User berhasil diupdate.',
     'user_deleted_successfully' => 'User berhasil dihapus.',
-    
+
     // Borrow Requests
     'borrow_requests' => 'Permintaan Peminjaman',
     'user_name' => 'Nama User',
@@ -129,7 +129,7 @@ return [
     'approved' => 'Disetujui',
     'rejected' => 'Ditolak',
     'returned_status' => 'Dikembalikan',
-    
+
     // Profile
     'my_profile' => 'Profil Saya',
     'hello' => 'Halo',
@@ -137,8 +137,21 @@ return [
     'your_account_details' => 'Detail Akun Anda',
     'account_name' => 'Nama Akun',
     'email_address' => 'Alamat Email',
-    
+
     // Flash Messages
     'success' => 'Berhasil',
     'error' => 'Error',
+
+    // Book Import
+    'download_template' => 'Unduh Template',
+    'import_books' => 'Impor Buku',
+    'select_excel_file' => 'Pilih File Excel',
+    'template_download_link' => 'Unduh template <a href=":url" class="text-white">di sini</a> untuk melihat format yang diperlukan.',
+    'import_instructions' => 'Petunjuk Impor',
+    'instruction_1' => 'Unduh template terlebih dahulu untuk melihat format yang diperlukan.',
+    'instruction_2' => 'Isi data sesuai kolom pada template.',
+    'instruction_3' => 'Kategori harus cocok persis dengan nama kategori yang sudah ada.',
+    'instruction_4' => 'Harga harus berupa angka (misal: 150000).',
+    'instruction_5' => 'Jumlah harus berupa bilangan bulat positif.',
+    'books_imported_successfully' => 'Buku berhasil diimpor.',
 ];

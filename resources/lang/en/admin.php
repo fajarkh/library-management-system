@@ -6,14 +6,14 @@ return [
     | Admin Panel Language Lines
     |--------------------------------------------------------------------------
     */
-    
+
     // Dashboard
     'dashboard' => 'Admin Dashboard',
     'total_users' => 'Total Users',
     'total_books' => 'Total Books',
     'borrowed_books' => 'Borrowed Books',
     'returned_books' => 'Returned Books',
-    
+
     // Navigation
     'main' => 'Main',
     'home' => 'Home',
@@ -27,7 +27,7 @@ return [
     'add_user' => 'Add User',
     'show_users' => 'Show Users',
     'management_system' => 'Management System',
-    
+
     // Common Actions
     'add' => 'Add',
     'add_new' => 'Add New',
@@ -49,7 +49,7 @@ return [
     'approve' => 'Approve',
     'reject' => 'Reject',
     'returned' => 'Returned',
-    
+
     // Book Management
     'all_books' => 'All Books',
     'add_new_book' => 'Add New Book',
@@ -77,7 +77,7 @@ return [
     'book_deleted_successfully' => 'Book deleted successfully.',
     'are_you_sure' => 'Are you sure?',
     'once_deleted_book_cannot_recover' => 'Once deleted, this book record cannot be recovered!',
-    
+
     // Category Management
     'add_new_category' => 'Add New Category',
     'category_list' => 'Category List',
@@ -89,7 +89,7 @@ return [
     'category_added_successfully' => 'Category added successfully.',
     'category_updated_successfully' => 'Category updated successfully.',
     'category_deleted_successfully' => 'Category deleted successfully.',
-    
+
     // User Management
     'all_users' => 'All Users',
     'add_new_user' => 'Add New User',
@@ -110,7 +110,7 @@ return [
     'user_added_successfully' => 'User added successfully.',
     'user_updated_successfully' => 'User updated successfully.',
     'user_deleted_successfully' => 'User deleted successfully.',
-    
+
     // Borrow Requests
     'borrow_requests' => 'Borrow Requests',
     'user_name' => 'User Name',
@@ -129,7 +129,7 @@ return [
     'approved' => 'Approved',
     'rejected' => 'Rejected',
     'returned_status' => 'Returned',
-    
+
     // Profile
     'my_profile' => 'My Profile',
     'hello' => 'Hello',
@@ -137,8 +137,21 @@ return [
     'your_account_details' => 'Your account details',
     'account_name' => 'Account name',
     'email_address' => 'Email address',
-    
+
     // Flash Messages
     'success' => 'Success',
     'error' => 'Error',
+
+    // Book Import
+    'download_template' => 'Download Template',
+    'import_books' => 'Import Books',
+    'select_excel_file' => 'Select Excel File',
+    'template_download_link' => 'Download the template <a href=":url" class="text-white">here</a> to see the required format.',
+    'import_instructions' => 'Import Instructions',
+    'instruction_1' => 'Download the template first to see the required format.',
+    'instruction_2' => 'Fill in the data according to the template columns.',
+    'instruction_3' => 'Category must match an existing category name exactly.',
+    'instruction_4' => 'Price should be a number (e.g., 150000).',
+    'instruction_5' => 'Quantity must be a positive integer.',
+    'books_imported_successfully' => 'Books imported successfully.',
 ];
