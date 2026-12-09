@@ -33,15 +33,15 @@
 
         <div class="col-lg-6 align-self-center">
           <div class="header-text">
-            <h6>{{ __('Welcome to the Digital Library System') }}</h6>
-            <h2>{{ __('Borrow Books More Easily and Quickly') }}</h2>
-            <p>{{ __('This system makes it easy for you to search, borrow, and manage your book collection online. Access book information from anywhere without having to visit the library in person.') }}</p>
+            <h6>{{ __('book.welcome_title') }}</h6>
+            <h2>{{ __('book.borrow_books_easily') }}</h2>
+            <p>{{ __('book.system_description') }}</p>
             <div class="buttons">
               <div class="border-button">
-                <a href="{{url('explore')}}">{{ __('Explore Top Books') }}</a>
+                <a href="{{url('explore')}}">{{ __('book.explore_top_books') }}</a>
               </div>
               <div class="main-button">
-                <a href="#books">{{ __('Borrow Now') }}</a>
+                <a href="#books">{{ __('book.borrow_now') }}</a>
               </div>
             </div>
           </div>

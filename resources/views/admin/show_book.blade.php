@@ -94,7 +94,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('general.close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -103,24 +103,24 @@
           {{-- Book Table --}}
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h4 class="mb-0">{{ __('All Books') }}</h4>
+              <h4 class="mb-0">{{ __('admin.all_books') }}</h4>
               <div>
-                <a href="{{ url('add_book') }}" class="btn btn-primary btn-sm">+ {{ __('Add New Book') }}</a>
-                <a href="{{ route('generateAllQrPdf') }}" class="btn btn-danger btn-sm ml-2">📄 {{ __('Download All QR') }}</a>
+                <a href="{{ url('add_book') }}" class="btn btn-primary btn-sm">+ {{ __('admin.add_new_book') }}</a>
+                <a href="{{ route('generateAllQrPdf') }}" class="btn btn-danger btn-sm ml-2">📄 {{ __('admin.download_all_qr') }}</a>
               </div>
             </div>
 
             @include('components.table-filters', [
               'filterFields' => [
-                'title' => __('Book Title'),
-                'author' => __('Author Name'),
-                'price' => __('Price'),
-                'quantity' => __('Quantity'),
-                'description' => __('Description'),
-                'category' => __('Category'),
-                'code' => __('Book Code'),
+                'title' => __('admin.book_title'),
+                'author' => __('admin.author_name'),
+                'price' => __('admin.price'),
+                'quantity' => __('admin.quantity'),
+                'description' => __('admin.description'),
+                'category' => __('admin.category'),
+                'code' => __('admin.book_code'),
               ],
-              'searchPlaceholder' => __('Search books...'),
+              'searchPlaceholder' => __('admin.search_books'),
             ])
 
             <div class="card-body">
@@ -133,11 +133,11 @@
                     <th>{{ __('Price') }}</th>
                     <th>{{ __('Quantity') }}</th>
                     <th>{{ __('Description') }}</th>
-                    <th>{{ __('Category') }}</th>
-                    <th>{{ __('Author Image') }}</th>
-                    <th>{{ __('Book Image') }}</th>
-                    <th>{{ __('QR Code') }}</th>
-                    <th>{{ __('Actions') }}</th>
+                    <th>{{ __('admin.category') }}</th>
+                    <th>{{ __('admin.author_image') }}</th>
+                    <th>{{ __('admin.book_image') }}</th>
+                    <th>{{ __('admin.qr_code') }}</th>
+                    <th>{{ __('admin.action') }}</th>
                   </tr>
                 </thead>
 
@@ -161,20 +161,20 @@
 
                       <td>
                         <img src="data:image/png;base64,{{ $b->qr_base64 }}" 
-                             alt="{{ __('QR Code') }}"
+                             alt="{{ __('admin.qr_code') }}"
                              style="width:80px; border:2px solid #444; background:#fff; border-radius:6px; padding:4px;">
                         <p class="mt-2 text-light"><strong>{{ $b->book_code }}</strong></p>
-                        <a href="{{ url('download-qr/' . $b->id) }}" class="btn btn-secondary btn-sm mt-2">{{ __('Download QR') }}</a>
+                        <a href="{{ url('download-qr/' . $b->id) }}" class="btn btn-secondary btn-sm mt-2">{{ __('admin.download_qr') }}</a>
                       </td>
 
                       <td>
-                        <a href="{{ url('edit_book', $b->id) }}" class="btn btn-info btn-sm">{{ __('Edit') }}</a>
-                        <a href="{{ url('book_delete', $b->id) }}" onclick="confirmation(event)" data-confirm-title="{{ __('Are you sure?') }}" data-confirm-text="{{ __('Once deleted, this book record cannot be recovered!') }}" class="btn btn-danger btn-sm">{{ __('Delete') }}</a>
+                        <a href="{{ url('edit_book', $b->id) }}" class="btn btn-info btn-sm">{{ __('admin.edit') }}</a>
+                        <a href="{{ url('book_delete', $b->id) }}" onclick="confirmation(event)" data-confirm-title="{{ __('admin.are_you_sure') }}" data-confirm-text="{{ __('admin.once_deleted_book_cannot_recover') }}" class="btn btn-danger btn-sm">{{ __('admin.delete') }}</a>
                       </td>
                     </tr>
                   @empty
                     <tr>
-                      <td colspan="10" class="text-center">{{ __('No books found.') }}</td>
+                      <td colspan="10" class="text-center">{{ __('admin.no_books_found') }}</td>
                     </tr>
                   @endforelse
                 </tbody>

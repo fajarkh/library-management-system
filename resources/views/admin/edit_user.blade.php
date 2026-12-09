@@ -55,7 +55,7 @@
         @if(session()->has('message'))
           <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
             {{ session()->get('message') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
+            <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('general.close') }}">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -63,49 +63,49 @@
 
         {{-- Card Form --}}
         <div class="card">
-          <h1>{{ __('Edit User') }}</h1>
+          <h1>{{ __('admin.update_user') }}</h1>
 
           <form action="{{ url('update_user', $data->id) }}" method="POST">
             @csrf
 
             <div class="mb-3">
-              <label>{{ __('Name') }}</label>
+              <label>{{ __('admin.name') }}</label>
               <input type="text" name="name" value="{{ $data->name }}" class="form-control" required>
             </div>
 
             <div class="mb-3">
-              <label>{{ __('Email') }}</label>
+              <label>{{ __('admin.email') }}</label>
               <input type="email" name="email" value="{{ $data->email }}" class="form-control" required>
             </div>
 
             <div class="mb-3">
-              <label>{{ __('Phone') }}</label>
+              <label>{{ __('admin.phone') }}</label>
               <input type="text" name="phone" value="{{ $data->phone }}" class="form-control">
             </div>
 
             <div class="mb-3">
-              <label>{{ __('Address') }}</label>
+              <label>{{ __('admin.address') }}</label>
               <textarea name="address" class="form-control" rows="3">{{ $data->address }}</textarea>
             </div>
 
             <!-- <div class="mb-3">
-              <label>{{ __('Password') }} <small>({{ __('Leave blank to keep current') }})</small></label>
+              <label>{{ __('admin.password') }} <small>({{ __('general.leave_blank_to_keep_current') }})</small></label>
               <input type="password" name="password" class="form-control">
             </div> -->
 
             <div class="mb-3">
-              <label>{{ __('User Type') }}</label>
+              <label>{{ __('admin.user_type') }}</label>
               <select name="usertype" class="form-control">
-                <option value="user" {{ $data->usertype=='user' ? 'selected' : '' }}>{{ __('User') }}</option>
-                <option value="admin" {{ $data->usertype=='admin' ? 'selected' : '' }}>{{ __('Admin') }}</option>
-                <option value="staff" {{ $data->usertype=='staff' ? 'selected' : '' }}>{{ __('Staff') }}</option>
+                <option value="user" {{ $data->usertype=='user' ? 'selected' : '' }}>{{ __('admin.user') }}</option>
+                <option value="admin" {{ $data->usertype=='admin' ? 'selected' : '' }}>{{ __('admin.admin') }}</option>
+                <option value="staff" {{ $data->usertype=='staff' ? 'selected' : '' }}>{{ __('admin.staff') }}</option>
               </select>
             </div>
 
             <div class="mb-3">
-              <label for="member_id">{{ __('Library Member') }}</label>
+              <label for="member_id">{{ __('admin.library_member') }}</label>
               <select id="member_id" name="member_id" class="form-control">
-                <option value="">{{ __('No linked member') }}</option>
+                <option value="">{{ __('admin.no_linked_member') }}</option>
                 @foreach($members as $member)
                   <option value="{{ $member->id }}" {{ $data->libraryMember?->id === $member->id ? 'selected' : '' }}>
                     {{ $member->name }} ({{ $member->member_code }})
@@ -115,8 +115,8 @@
             </div>
 
             <div class="text-center mt-4">
-              <button type="submit" class="btn btn-info">{{ __('Update User') }}</button>
-              <a href="{{ url('show_user') }}" class="btn btn-outline-light">{{ __('Cancel') }}</a>
+              <button type="submit" class="btn btn-info">{{ __('admin.update_user') }}</button>
+              <a href="{{ url('show_user') }}" class="btn btn-outline-light">{{ __('general.cancel') }}</a>
             </div>
           </form>
         </div>

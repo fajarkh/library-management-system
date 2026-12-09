@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
   <head>
-    @include('admin.css', ['title' => __('My Profile')])
+    @include('admin.css', ['title' => __('admin.my_profile')])
     @livewireStyles
     <style>
       .profile-page {
@@ -111,7 +111,7 @@
       <div class="page-content profile-page">
         <div class="page-header">
           <div class="container-fluid">
-            <h2>{{ __('My Profile') }}</h2>
+            <h2>{{ __('admin.my_profile') }}</h2>
           </div>
         </div>
 
@@ -120,19 +120,19 @@
             <div class="profile-welcome-icon" aria-hidden="true">
               <i class="fa fa-smile-o"></i>
             </div>
-            <h3 id="profile-welcome-title">{{ __('Hello') }}, {{ Auth::user()->name }}!</h3>
-            <p class="mb-0">{{ __('Here you can see your account and the devices using it.') }}</p>
+            <h3 id="profile-welcome-title">{{ __('admin.hello') }}, {{ Auth::user()->name }}!</h3>
+            <p class="mb-0">{{ __('admin.here_you_can_see_your_account') }}</p>
           </section>
 
           <section class="profile-card" aria-labelledby="profile-details-title">
-            <h3 id="profile-details-title">{{ __('Your account details') }}</h3>
+            <h3 id="profile-details-title">{{ __('admin.your_account_details') }}</h3>
             <div class="profile-details">
               <div class="profile-detail">
-                <strong>{{ __('Account name') }}</strong>
+                <strong>{{ __('admin.account_name') }}</strong>
                 <span>{{ Auth::user()->name }}</span>
               </div>
               <div class="profile-detail">
-                <strong>{{ __('Email address') }}</strong>
+                <strong>{{ __('admin.email_address') }}</strong>
                 <span>{{ Auth::user()->email }}</span>
               </div>
             </div>

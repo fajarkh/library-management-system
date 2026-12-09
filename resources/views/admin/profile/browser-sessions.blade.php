@@ -4,19 +4,19 @@
       <i class="fa fa-laptop"></i>
     </div>
     <div>
-      <h3 id="browser-sessions-title">{{ __('Browser Sessions') }}</h3>
-      <p>{{ __('Manage and log out your active sessions on other browsers and devices.') }}</p>
+      <h3 id="browser-sessions-title">{{ __('auth.browser_sessions') }}</h3>
+      <p>{{ __('auth.manage_and_log_out_your_active_sessions') }}</p>
     </div>
   </div>
 
   @if (config('session.driver') !== 'database')
     <div class="alert alert-info mb-0" role="status">
-      {{ __('Session management is unavailable with the current app configuration.') }}
+      {{ __('auth.session_management_unavailable') }}
     </div>
   @else
     @if ($sessionsLoggedOut)
       <div class="alert alert-success" role="status">
-        {{ __('Other devices have been signed out.') }}
+        {{ __('auth.other_devices_have_been_signed_out') }}
       </div>
     @endif
 
@@ -29,26 +29,26 @@
             </div>
             <div class="profile-session-info">
               <strong>
-                {{ $session->agent->platform() ?: __('Unknown') }}
+                {{ $session->agent->platform() ?: __('auth.unknown') }}
                 <span aria-hidden="true">&middot;</span>
-                {{ $session->agent->browser() ?: __('Unknown') }}
+                {{ $session->agent->browser() ?: __('auth.unknown') }}
               </strong>
               <span>
                 @if ($session->is_current_device)
-                  {{ __('This device') }}
+                  {{ __('auth.this_device') }}
                 @else
-                  {{ __('Last active') }} {{ $session->last_active }}
+                  {{ __('auth.last_active') }} {{ $session->last_active }}
                 @endif
               </span>
             </div>
             @if ($session->is_current_device)
-              <span class="profile-current-badge">{{ __('This device') }}</span>
+              <span class="profile-current-badge">{{ __('auth.this_device') }}</span>
             @endif
           </div>
         @endforeach
       </div>
     @else
-      <p>{{ __('No browser sessions were found.') }}</p>
+      <p>{{ __('auth.no_browser_sessions_were_found') }}</p>
     @endif
 
     <button
@@ -58,7 +58,7 @@
       wire:loading.attr="disabled"
     >
       <i class="fa fa-sign-out" aria-hidden="true"></i>
-      {{ __('Log Out Other Browser Sessions') }}
+      {{ __('auth.log_out_other_browser_sessions') }}
     </button>
 
     @if ($confirmingLogout)
@@ -66,14 +66,14 @@
         <button
           type="button"
           class="profile-modal-backdrop"
-          aria-label="{{ __('Cancel') }}"
+          aria-label="{{ __('general.cancel') }}"
           wire:click="$set('confirmingLogout', false)"
         ></button>
         <div class="profile-modal-card">
-          <h3 id="logout-sessions-title">{{ __('Log out other devices?') }}</h3>
-          <p>{{ __('Enter your password to safely sign out on other devices.') }}</p>
+          <h3 id="logout-sessions-title">{{ __('auth.log_out_other_browser_sessions') }}</h3>
+          <p>{{ __('auth.enter_your_password_to_safely_sign_out') }}</p>
 
-          <label for="session-password">{{ __('Current Password') }}</label>
+          <label for="session-password">{{ __('auth.current_password') }}</label>
           <input
             id="session-password"
             class="form-control form-control-lg"
@@ -93,7 +93,7 @@
               wire:click="$toggle('confirmingLogout')"
               wire:loading.attr="disabled"
             >
-              {{ __('Cancel') }}
+              {{ __('general.cancel') }}
             </button>
             <button
               type="button"
@@ -101,7 +101,7 @@
               wire:click="logoutOtherBrowserSessions"
               wire:loading.attr="disabled"
             >
-              {{ __('Confirm and sign out') }}
+              {{ __('auth.confirm_and_sign_out') }}
             </button>
           </div>
         </div>

@@ -69,7 +69,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('general.close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -78,16 +78,16 @@
           {{-- Add Category --}}
           <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h4 class="mb-0">{{ __('Add New Category') }}</h4>
+              <h4 class="mb-0">{{ __('admin.add_new_category') }}</h4>
             </div>
             <div class="card-body">
               <form class="form-inline" action="{{ url('add_category') }}" method="POST">
                 @csrf
                 <div class="form-group mb-2">
-                  <label for="category" class="sr-only">{{ __('Category Name') }}</label>
-                  <input type="text" name="category" id="category" class="form-control" placeholder="{{ __('Enter category name') }}" required>
+                  <label for="category" class="sr-only">{{ __('admin.category_name') }}</label>
+                  <input type="text" name="category" id="category" class="form-control" placeholder="{{ __('admin.enter_category_name') }}" required>
                 </div>
-                <button type="submit" class="btn btn-primary mb-2">{{ __('Add') }}</button>
+                <button type="submit" class="btn btn-primary mb-2">{{ __('admin.add') }}</button>
               </form>
             </div>
           </div>
@@ -95,11 +95,11 @@
           {{-- Category List --}}
           <div class="card">
             <div class="card-header">
-              <h4 class="mb-0">{{ __('Category List') }}</h4>
+              <h4 class="mb-0">{{ __('admin.category_list') }}</h4>
             </div>
             @include('components.table-filters', [
-              'filterFields' => ['category' => __('Category Name')],
-              'searchPlaceholder' => __('Search categories...'),
+              'filterFields' => ['category' => __('admin.category_name')],
+              'searchPlaceholder' => __('admin.search_categories'),
             ])
             <div class="card-body p-0">
               <div class="table-responsive table-vertical-scroll">
@@ -107,8 +107,8 @@
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>{{ __('Category Name') }}</th>
-                      <th>{{ __('Action') }}</th>
+                      <th>{{ __('admin.category_name') }}</th>
+                      <th>{{ __('admin.action') }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -118,16 +118,16 @@
                         <td>{{ $item->cat_title }}</td>
                         <td>
                           <a class="btn btn-sm btn-info" href="{{ url('edit_category', $item->id) }}">
-                            <i class="fa fa-pencil"></i> {{ __('Edit') }}
+                            <i class="fa fa-pencil"></i> {{ __('admin.edit') }}
                           </a>
                           <a onclick="confirmation(event)" class="btn btn-sm btn-danger" href="{{ url('cat_delete', $item->id) }}">
-                            <i class="fa fa-trash"></i> {{ __('Delete') }}
+                            <i class="fa fa-trash"></i> {{ __('admin.delete') }}
                           </a>
                         </td>
                       </tr>
                     @empty
                       <tr>
-                        <td colspan="3" class="text-center">{{ __('No categories found.') }}</td>
+                        <td colspan="3" class="text-center">{{ __('admin.no_categories_found') }}</td>
                       </tr>
                     @endforelse
                   </tbody>
@@ -146,8 +146,8 @@
 
     <div
       id="category-confirmation-messages"
-      data-confirm-title="{{ __('Are you sure?') }}"
-      data-confirm-text="{{ __('This category will be permanently deleted!') }}"
+      data-confirm-title="{{ __('admin.are_you_sure') }}"
+      data-confirm-text="{{ __('admin.this_category_will_be_permanently_deleted') }}"
       hidden
     ></div>
 

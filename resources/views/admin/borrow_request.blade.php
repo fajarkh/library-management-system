@@ -86,32 +86,32 @@
       <div class="page-content">
         <div class="container-fluid">
 
-          <h1 class="page-title">{{ __('Borrow Request') }}</h1>
+          <h1 class="page-title">{{ __('admin.borrow_requests') }}</h1>
 
           <div class="card">
             @include('components.table-filters', [
               'filterFields' => [
-                'name' => __('User Name'),
-                'email' => __('Email'),
-                'phone' => __('Phone'),
-                'book_title' => __('Book Title'),
-                'quantity' => __('Quantity'),
-                'status' => __('Status'),
+                'name' => __('admin.user_name'),
+                'email' => __('admin.email'),
+                'phone' => __('admin.phone'),
+                'book_title' => __('admin.book_title'),
+                'quantity' => __('admin.quantity'),
+                'status' => __('admin.status'),
               ],
-              'searchPlaceholder' => __('Search borrow requests...'),
+              'searchPlaceholder' => __('admin.search_borrow_requests'),
             ])
             <div class="table-responsive table-vertical-scroll">
               <table class="table table-hover align-middle">
                 <thead>
                   <tr>
-                    <th>{{ __('User Name') }}</th>
-                    <th>{{ __('Email') }}</th>
-                    <th>{{ __('Phone') }}</th>
-                    <th>{{ __('Book Title') }}</th>
-                    <th>{{ __('Quantity') }}</th>
-                    <th>{{ __('Status') }}</th>
-                    <th>{{ __('Book Image') }}</th>
-                    <th>{{ __('Action') }}</th>
+                    <th>{{ __('admin.user_name') }}</th>
+                    <th>{{ __('admin.email') }}</th>
+                    <th>{{ __('admin.phone') }}</th>
+                    <th>{{ __('admin.book_title') }}</th>
+                    <th>{{ __('admin.quantity') }}</th>
+                    <th>{{ __('admin.status') }}</th>
+                    <th>{{ __('admin.book_image') }}</th>
+                    <th>{{ __('admin.action') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -143,23 +143,23 @@
                       @if(in_array($req->status, ['Applied', 'Pending'], true))
                         <form method="POST" action="{{ route('approved_book', $req->id) }}" class="d-inline">
                           @csrf
-                          <button type="submit" class="btn btn-sm btn-warning">{{ __('Approve') }}</button>
+                          <button type="submit" class="btn btn-sm btn-warning">{{ __('admin.approve') }}</button>
                         </form>
                         <form method="POST" action="{{ route('rejected_book', $req->id) }}" class="d-inline">
                           @csrf
-                          <button type="submit" class="btn btn-sm btn-danger">{{ __('Reject') }}</button>
+                          <button type="submit" class="btn btn-sm btn-danger">{{ __('admin.reject') }}</button>
                         </form>
                       @elseif($req->status == 'Approved')
                         <form method="POST" action="{{ route('returned_book', $req->id) }}" class="d-inline">
                           @csrf
-                          <button type="submit" class="btn btn-sm btn-info">{{ __('Returned') }}</button>
+                          <button type="submit" class="btn btn-sm btn-info">{{ __('admin.returned') }}</button>
                         </form>
                       @endif
                     </td>
                   </tr>
                   @empty
                     <tr>
-                      <td colspan="8" class="text-center">{{ __('No borrow requests found.') }}</td>
+                      <td colspan="8" class="text-center">{{ __('admin.no_borrow_requests_found') }}</td>
                     </tr>
                   @endforelse
                 </tbody>

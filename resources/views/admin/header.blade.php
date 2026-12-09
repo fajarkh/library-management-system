@@ -2,11 +2,11 @@
       <nav class="navbar navbar-expand-lg">
         <div class="search-panel">
           <div class="search-inner d-flex align-items-center justify-content-center">
-            <div class="close-btn">{{ __('Close') }} <i class="fa fa-close"></i></div>
+            <div class="close-btn">{{ __('general.close') }} <i class="fa fa-close"></i></div>
             <form id="searchForm" action="{{ url('show_user') }}">
               <div class="form-group">
-                <input type="search" name="search" placeholder="{{ __('Search user name or email...') }}" value="{{ request('search') }}">
-                <button type="submit" class="submit">{{ __('Search') }}</button>
+                <input type="search" name="search" placeholder="{{ __('admin.search_user_name_or_email') }}" value="{{ request('search') }}">
+                <button type="submit" class="submit">{{ __('general.search') }}</button>
               </div>
             </form>
           </div>
@@ -30,12 +30,12 @@
               </a>
               <div class="dropdown-menu dropdown-menu-right" aria-labelledby="adminDropdown">
                   <a class="dropdown-item" href="{{ route('profile.show') }}">
-                      <i class="fa fa-user-circle"></i> {{ __('Profile') }}
+                      <i class="fa fa-user-circle"></i> {{ __('general.profile') }}
                   </a>
                   <form method="POST" action="{{ route('logout') }}">
                       @csrf
                       <button type="submit" class="dropdown-item text-danger">
-                          <i class="fa fa-sign-out"></i> {{ __('Logout') }}
+                          <i class="fa fa-sign-out"></i> {{ __('general.logout') }}
                       </button>
                   </form>
               </div>

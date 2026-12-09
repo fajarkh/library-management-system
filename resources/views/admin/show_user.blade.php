@@ -78,7 +78,7 @@
           @if(session()->has('message'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
               {{ session()->get('message') }}
-              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}">
+              <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('general.close') }}">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
@@ -87,18 +87,18 @@
           {{-- 🧍 All Users Table --}}
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <h4 class="mb-0">{{ __('All Users') }}</h4>
+              <h4 class="mb-0">{{ __('admin.all_users') }}</h4>
             </div>
 
             @include('components.table-filters', [
               'filterFields' => [
-                'name' => __('Name'),
-                'email' => __('Email'),
-                'phone' => __('Phone'),
-                'address' => __('Address'),
-                'type' => __('User Type'),
+                'name' => __('admin.name'),
+                'email' => __('admin.email'),
+                'phone' => __('admin.phone'),
+                'address' => __('admin.address'),
+                'type' => __('admin.user_type'),
               ],
-              'searchPlaceholder' => __('Search users...'),
+              'searchPlaceholder' => __('admin.search_users'),
             ])
 
             <div class="card-body">
@@ -106,12 +106,12 @@
                 <table class="table table-bordered table-hover align-middle">
                 <thead>
                   <tr>
-                    <th>{{ __('Name') }}</th>
-                    <th>{{ __('Email') }}</th>
-                    <th>{{ __('Phone') }}</th>
-                    <th>{{ __('Address') }}</th>
-                    <th>{{ __('User Type') }}</th>
-                    <th>{{ __('Actions') }}</th>
+                    <th>{{ __('admin.name') }}</th>
+                    <th>{{ __('admin.email') }}</th>
+                    <th>{{ __('admin.phone') }}</th>
+                    <th>{{ __('admin.address') }}</th>
+                    <th>{{ __('admin.user_type') }}</th>
+                    <th>{{ __('admin.action') }}</th>
                   </tr>
                 </thead>
 
@@ -125,16 +125,16 @@
                       <td>{{ ucfirst($user->usertype) }}</td>
                       <td>
                         @if($user->usertype != 'admin')
-                          <a href="{{ url('edit_user', $user->id) }}" class="btn btn-info btn-sm">{{ __('Edit') }}</a>
-                          <a href="{{ url('delete_user', $user->id) }}" onclick="confirmation(event)" class="btn btn-danger btn-sm">{{ __('Delete') }}</a>
+                          <a href="{{ url('edit_user', $user->id) }}" class="btn btn-info btn-sm">{{ __('admin.edit') }}</a>
+                          <a href="{{ url('delete_user', $user->id) }}" onclick="confirmation(event)" class="btn btn-danger btn-sm">{{ __('admin.delete') }}</a>
                         @else
-                          <span class="text-muted">{{ __('Admin') }}</span>
+                          <span class="text-muted">{{ __('admin.admin') }}</span>
                         @endif
                       </td>
                     </tr>
                   @empty
                     <tr>
-                      <td colspan="6" class="text-center text-muted">{{ __('No users found.') }}</td>
+                      <td colspan="6" class="text-center text-muted">{{ __('admin.no_users_found') }}</td>
                     </tr>
                   @endforelse
                 </tbody>
@@ -158,8 +158,8 @@
         var urlToRedirect = ev.currentTarget.getAttribute('href');
 
         swal({
-          title: "Are you sure?",
-          text: @json(__('Once deleted, this user cannot be restored!')),
+          title: @json(__('admin.are_you_sure')),
+          text: @json(__('admin.once_deleted_user_cannot_restore')),
           icon: "warning",
           buttons: true,
           dangerMode: true,
