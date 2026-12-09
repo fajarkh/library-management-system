@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Imports\BooksImport;
 use App\Models\Book;
 use App\Models\Borrow;
 use App\Models\Category;
@@ -16,6 +17,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 class AdminController extends Controller
@@ -508,5 +511,112 @@ class AdminController extends Controller
             ->setPaper('a4', 'portrait');
 
         return $pdf->download('All_Book_QR.pdf');
+    }
+
+    public function downloadBookTemplate(): BinaryFileResponse
+    {
+        $categories = Category::pluck('cat_title')->toArray();
+        if (empty($categories)) {
+            $categories = ['Fiction', 'Non-Fiction', 'Science', 'History', 'Biography'];
+        }
+
+        return Excel::download(new class($categories) implements \Maatwebsite\Excel\Concerns\FromCollection, \Maatwebsite\Excel\Concerns\ShouldAutoSize, \Maatwebsite\Excel\Concerns\WithEvents, \Maatwebsite\Excel\Concerns\WithHeadings, \Maatwebsite\Excel\Concerns\WithMapping
+        {
+            private $categories;
+
+            public function __construct(array $categories)
+            {
+                $this->categories = $categories;
+            }
+
+            public function collection()
+            {
+                return collect([
+                    [
+                        'title' => 'Sample Book Title',
+                        'author_name' => 'Author Name',
+                        'price' => 150000,
+                        'quantity' => 10,
+                        'description' => 'Book description here',
+                        'category' => $this->categories[0] ?? 'Fiction',
+                    ],
+                ]);
+            }
+
+            public function headings(): array
+            {
+                return [
+                    'title',
+                    'author_name',
+                    'price',
+                    'quantity',
+                    'description',
+                    'category',
+                ];
+            }
+
+            public function map($row): array
+            {
+                return [
+                    $row['title'],
+                    $row['author_name'],
+                    $row['price'],
+                    $row['quantity'],
+                    $row['description'],
+                    $row['category'],
+                ];
+            }
+
+            public function registerEvents(): array
+            {
+                return [
+                    \Maatwebsite\Excel\Events\AfterSheet::class => function (\Maatwebsite\Excel\Events\AfterSheet $event) {
+                        $sheet = $event->sheet->getDelegate();
+                        $this->setDropdown($sheet, 'F', 2, 1000, $this->categories);
+                    },
+                ];
+            }
+
+            private function setDropdown($sheet, string $column, int $startRow, int $endRow, array $options): void
+            {
+                $formula = '"'.implode(',', $options).'"';
+                $validation = $sheet->getCell("{$column}{$startRow}")->getDataValidation();
+                $validation->setType(\PhpOffice\PhpSpreadsheet\Cell\DataValidation::TYPE_LIST);
+                $validation->setErrorStyle(\PhpOffice\PhpSpreadsheet\Cell\DataValidation::STYLE_STOP);
+                $validation->setAllowBlank(true);
+                $validation->setShowInputMessage(true);
+                $validation->setShowErrorMessage(true);
+                $validation->setShowDropDown(true);
+                $validation->setErrorTitle('Input Tidak Valid');
+                $validation->setError('Silakan pilih nilai yang tersedia pada daftar dropdown.');
+                $validation->setFormula1($formula);
+
+                for ($row = $startRow + 1; $row <= $endRow; $row++) {
+                    $sheet->getCell("{$column}{$row}")->setDataValidation(clone $validation);
+                }
+            }
+        }, 'book_import_template.xlsx');
+    }
+
+    public function importBooks(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
+        ]);
+
+        $import = new BooksImport;
+        Excel::import($import, $request->file('file'));
+
+        $failures = $import->failures();
+
+        if ($failures->isNotEmpty()) {
+            $messages = $failures->map(function ($failure) {
+                return 'Row '.$failure->row().': '.implode(', ', $failure->errors());
+            })->implode("\n");
+
+            return redirect()->back()->with('error', 'Import completed with errors:\n'.$messages);
+        }
+
+        return redirect()->back()->with('message', __('admin.books_imported_successfully'));
     }
 }
