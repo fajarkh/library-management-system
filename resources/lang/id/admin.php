@@ -6,14 +6,14 @@ return [
     | Admin Panel Language Lines
     |--------------------------------------------------------------------------
     */
-    
+
     // Dashboard
     'dashboard' => 'Beranda Admin',
     'total_users' => 'Total User',
     'total_books' => 'Total Buku',
     'borrowed_books' => 'Buku Dipinjam',
     'returned_books' => 'Buku Dikembalikan',
-    
+
     // Navigation
     'main' => 'Utama',
     'home' => 'Beranda',
@@ -27,7 +27,7 @@ return [
     'add_user' => 'Tambah Pengguna',
     'show_users' => 'Tampilkan Pengguna',
     'management_system' => 'Sistem Manajemen',
-    
+
     // Common Actions
     'add' => 'Tambah',
     'add_new' => 'Tambah Baru',
@@ -49,7 +49,7 @@ return [
     'approve' => 'Setujui',
     'reject' => 'Tolak',
     'returned' => 'Kembalikan',
-    
+
     // Book Management
     'all_books' => 'Semua Buku',
     'add_new_book' => 'Tambah Buku Baru',
@@ -77,7 +77,7 @@ return [
     'book_deleted_successfully' => 'Buku berhasil dihapus.',
     'are_you_sure' => 'Apakah Anda yakin?',
     'once_deleted_book_cannot_recover' => 'Setelah dihapus, data buku ini tidak dapat dikembalikan!',
-    
+
     // Category Management
     'add_new_category' => 'Tambah Kategori Baru',
     'category_list' => 'Daftar Kategori',
@@ -89,7 +89,7 @@ return [
     'category_added_successfully' => 'Kategori berhasil ditambahkan.',
     'category_updated_successfully' => 'Kategori berhasil diperbarui.',
     'category_deleted_successfully' => 'Kategori berhasil dihapus.',
-    
+
     // User Management
     'all_users' => 'Semua Pengguna',
     'add_new_user' => 'Tambah Pengguna Baru',
@@ -110,7 +110,19 @@ return [
     'user_added_successfully' => 'Pengguna berhasil ditambahkan.',
     'user_updated_successfully' => 'Pengguna berhasil diperbarui.',
     'user_deleted_successfully' => 'Pengguna berhasil dihapus.',
-    
+
+    // Tarik Data Guru Dapodik
+    'dapodik_button' => 'Ambil Data Dapodik',
+    'dapodik_modal_title' => 'Tarik Data Dapodik',
+    'dapodik_start' => 'Mulai Tarik Data',
+    'dapodik_processing' => 'Memproses...',
+    'dapodik_fetching' => 'Mengambil data dari Dapodik...',
+    'dapodik_hint' => 'Klik untuk mulai tarik data',
+    'dapodik_progress' => 'Progres',
+    'dapodik_imported' => 'Diimpor',
+    'dapodik_total' => 'Total didapat',
+    'dapodik_imported_message' => 'Selesai. :count data guru diimpor.',
+
     // Borrow Requests
     'borrow_requests' => 'Permintaan Peminjaman',
     'user_name' => 'Nama Pengguna',
@@ -129,7 +141,7 @@ return [
     'approved' => 'Disetujui',
     'rejected' => 'Ditolak',
     'returned_status' => 'Dikembalikan',
-    
+
     // Profile
     'my_profile' => 'Profil Saya',
     'hello' => 'Halo',
@@ -137,7 +149,43 @@ return [
     'your_account_details' => 'Detail Akun Anda',
     'account_name' => 'Nama Akun',
     'email_address' => 'Alamat Email',
-    
+
+    // Teachers Management
+    'teachers' => 'Guru',
+    'all_guru' => 'Semua Guru',
+    'add_guru' => 'Tambah Guru',
+    'show_guru' => 'Tampilkan Guru',
+    'add_new_guru' => 'Tambah Guru Baru',
+    'edit_guru' => 'Edit Guru',
+    'update_guru' => 'Perbarui Guru',
+    'guru_name' => 'Nama Lengkap',
+    'gender' => 'Jenis Kelamin',
+    'male' => 'Laki-laki',
+    'female' => 'Perempuan',
+    'birth_place' => 'Tempat Lahir',
+    'birth_date' => 'Tanggal Lahir',
+    'religion' => 'Agama',
+    'nik' => 'NIK',
+    'nuptk' => 'NUPTK',
+    'nip' => 'NIP',
+    'teacher_type' => 'Jenis PTK',
+    'position' => 'Jabatan',
+    'employment_status' => 'Status Kepegawaian',
+    'join_date' => 'Tanggal Masuk',
+    'last_education' => 'Pendidikan Terakhir',
+    'major' => 'Jurusan',
+    'study_field' => 'Bidang Studi Terakhir',
+    'rank_grade' => 'Pangkat/Golongan Terakhir',
+    'active_status' => 'Status Aktif',
+    'active' => 'Aktif',
+    'inactive' => 'Tidak Aktif',
+    'no_guru_found' => 'Tidak ada guru ditemukan.',
+    'search_guru' => 'Cari guru...',
+    'guru_added_successfully' => 'Data guru berhasil ditambahkan.',
+    'guru_updated_successfully' => 'Data guru berhasil diperbarui.',
+    'guru_deleted_successfully' => 'Data guru berhasil dihapus.',
+    'once_deleted_guru_cannot_restore' => 'Setelah dihapus, data guru ini tidak dapat dikembalikan!',
+
     // Flash Messages
     'success' => 'Berhasil',
     'error' => 'Kesalahan',

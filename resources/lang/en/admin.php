@@ -6,14 +6,14 @@ return [
     | Admin Panel Language Lines
     |--------------------------------------------------------------------------
     */
-    
+
     // Dashboard
     'dashboard' => 'Admin Dashboard',
     'total_users' => 'Total Users',
     'total_books' => 'Total Books',
     'borrowed_books' => 'Borrowed Books',
     'returned_books' => 'Returned Books',
-    
+
     // Navigation
     'main' => 'Main',
     'home' => 'Home',
@@ -27,7 +27,7 @@ return [
     'add_user' => 'Add User',
     'show_users' => 'Show Users',
     'management_system' => 'Management System',
-    
+
     // Common Actions
     'add' => 'Add',
     'add_new' => 'Add New',
@@ -49,7 +49,7 @@ return [
     'approve' => 'Approve',
     'reject' => 'Reject',
     'returned' => 'Returned',
-    
+
     // Book Management
     'all_books' => 'All Books',
     'add_new_book' => 'Add New Book',
@@ -77,7 +77,7 @@ return [
     'book_deleted_successfully' => 'Book deleted successfully.',
     'are_you_sure' => 'Are you sure?',
     'once_deleted_book_cannot_recover' => 'Once deleted, this book record cannot be recovered!',
-    
+
     // Category Management
     'add_new_category' => 'Add New Category',
     'category_list' => 'Category List',
@@ -89,7 +89,7 @@ return [
     'category_added_successfully' => 'Category added successfully.',
     'category_updated_successfully' => 'Category updated successfully.',
     'category_deleted_successfully' => 'Category deleted successfully.',
-    
+
     // User Management
     'all_users' => 'All Users',
     'add_new_user' => 'Add New User',
@@ -110,7 +110,19 @@ return [
     'user_added_successfully' => 'User added successfully.',
     'user_updated_successfully' => 'User updated successfully.',
     'user_deleted_successfully' => 'User deleted successfully.',
-    
+
+    // Dapodik Teacher Import
+    'dapodik_button' => 'Pull Dapodik Data',
+    'dapodik_modal_title' => 'Pull Dapodik Data',
+    'dapodik_start' => 'Start Pulling Data',
+    'dapodik_processing' => 'Processing...',
+    'dapodik_fetching' => 'Fetching data from Dapodik...',
+    'dapodik_hint' => 'Click to start pulling data',
+    'dapodik_progress' => 'Progress',
+    'dapodik_imported' => 'Imported',
+    'dapodik_total' => 'Total found',
+    'dapodik_imported_message' => 'Finished. :count teacher records imported.',
+
     // Borrow Requests
     'borrow_requests' => 'Borrow Requests',
     'user_name' => 'User Name',
@@ -129,7 +141,7 @@ return [
     'approved' => 'Approved',
     'rejected' => 'Rejected',
     'returned_status' => 'Returned',
-    
+
     // Profile
     'my_profile' => 'My Profile',
     'hello' => 'Hello',
@@ -137,7 +149,43 @@ return [
     'your_account_details' => 'Your account details',
     'account_name' => 'Account name',
     'email_address' => 'Email address',
-    
+
+    // Teachers Management
+    'teachers' => 'Teachers',
+    'all_guru' => 'All Teachers',
+    'add_guru' => 'Add Teacher',
+    'show_guru' => 'Show Teachers',
+    'add_new_guru' => 'Add New Teacher',
+    'edit_guru' => 'Edit Teacher',
+    'update_guru' => 'Update Teacher',
+    'guru_name' => 'Full Name',
+    'gender' => 'Gender',
+    'male' => 'Male',
+    'female' => 'Female',
+    'birth_place' => 'Place of Birth',
+    'birth_date' => 'Date of Birth',
+    'religion' => 'Religion',
+    'nik' => 'NIK',
+    'nuptk' => 'NUPTK',
+    'nip' => 'NIP',
+    'teacher_type' => 'Teacher Type',
+    'position' => 'Position',
+    'employment_status' => 'Employment Status',
+    'join_date' => 'Join Date',
+    'last_education' => 'Last Education',
+    'major' => 'Major',
+    'study_field' => 'Last Study Field',
+    'rank_grade' => 'Last Rank/Grade',
+    'active_status' => 'Active Status',
+    'active' => 'Active',
+    'inactive' => 'Inactive',
+    'no_guru_found' => 'No teachers found.',
+    'search_guru' => 'Search teachers...',
+    'guru_added_successfully' => 'Teacher added successfully.',
+    'guru_updated_successfully' => 'Teacher updated successfully.',
+    'guru_deleted_successfully' => 'Teacher deleted successfully.',
+    'once_deleted_guru_cannot_restore' => 'Once deleted, this teacher record cannot be restored!',
+
     // Flash Messages
     'success' => 'Success',
     'error' => 'Error',
