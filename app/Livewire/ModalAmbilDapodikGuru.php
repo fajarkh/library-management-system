@@ -6,6 +6,8 @@ use Adereksisusanto\DapodikAPI\Dapodik;
 use App\Services\Dapodik\DapodikGuruImportService;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Throwable;
 
 class ModalAmbilDapodikGuru extends Component
@@ -19,6 +21,32 @@ class ModalAmbilDapodikGuru extends Component
     public int $total = 0;
 
     public int $current = 0;
+
+    #[On('open-dapodik-guru-modal')]
+    public function openModal(): void
+    {
+        $this->resetModal();
+    }
+
+    public function closeModal(): void
+    {
+        $this->dispatch('close-dapodik-guru-modal');
+    }
+
+    public function resetModal(): void
+    {
+        $this->loading = false;
+        $this->imported = 0;
+        $this->current = 0;
+        $this->total = 0;
+        $this->message = '';
+    }
+
+    #[Computed]
+    public function progress(): int
+    {
+        return $this->total ? (int) round(($this->current / $this->total) * 100) : 0;
+    }
 
     public function tarik(DapodikGuruImportService $importer): void
     {
