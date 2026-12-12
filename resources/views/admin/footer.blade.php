@@ -8,6 +8,7 @@
         </footer>
       </div>
     </div>
+    @livewireScripts
     <!-- JavaScript files-->
     <script src="{{asset('admin/vendor/jquery/jquery.min.js')}}"></script>
     <script src="{{asset('admin/vendor/popper.js/umd/popper.min.js')}}"> </script>
