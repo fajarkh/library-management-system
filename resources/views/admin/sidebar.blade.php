@@ -42,6 +42,17 @@
               </li>
             </ul>
           </li>
+          <li>
+            <a href="#guruDropdown" data-toggle="collapse" aria-expanded="{{ Request::is('add_guru') || Request::is('guru_page') || Request::is('edit_guru/*') ? 'true' : 'false' }}"> <i class="icon-user"></i>{{ __('admin.teachers') }} </a>
+            <ul id="guruDropdown" class="collapse list-unstyled {{ Request::is('add_guru') || Request::is('guru_page') || Request::is('edit_guru/*') ? 'show' : '' }}">
+              <li class="{{ Request::is('add_guru') ? 'active' : '' }}">
+                <a href="{{ url('add_guru') }}">{{ __('admin.add_guru') }}</a>
+              </li>
+              <li class="{{ Request::is('guru_page') ? 'active' : '' }}">
+                <a href="{{ url('guru_page') }}">{{ __('admin.show_guru') }}</a>
+              </li>
+            </ul>
+          </li>
       </nav>
       
       <!-- Sidebar Navigation end-->

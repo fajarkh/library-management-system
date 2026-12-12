@@ -39,4 +39,12 @@ return [
         'timeout' => (int) env('SCHOOL_API_TIMEOUT', 10),
     ],
 
+    'dapodik' => [
+        'host' => env('DAPODIK_HOST', '127.0.0.1'),
+        'port' => env('DAPODIK_PORT', '5774'),
+        'token' => env('DAPODIK_API_TOKEN', ''),
+        'npsn' => env('DAPODIK_API_NPSN', ''),
+        'default_password' => env('DAPODIK_DEFAULT_PASSWORD', '123123'),
+    ],
+
 ];

@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
   <head>
     @include('admin.css')
+    @livewireStyles
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"
       integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA=="
@@ -88,6 +89,11 @@
           <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
               <h4 class="mb-0">{{ __('admin.all_users') }}</h4>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                onclick="window.dispatchEvent(new CustomEvent('open-dapodik-guru-modal'))"
+              >{{ __('admin.dapodik_button') }}</button>
             </div>
 
             @include('components.table-filters', [
@@ -152,6 +158,8 @@
       @include('admin.footer')
     </div>
 
+    @livewire('modal-ambil-dapodik-guru')
+
     <script>
       function confirmation(ev) {
         ev.preventDefault();
@@ -171,5 +179,6 @@
         });
       }
     </script>
+    @livewireScripts
   </body>
 </html>

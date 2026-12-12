@@ -6,6 +6,7 @@ use App\Imports\BooksImport;
 use App\Models\Book;
 use App\Models\Borrow;
 use App\Models\Category;
+use App\Models\Guru;
 use App\Models\LibraryMember;
 use App\Models\User;
 use App\Traits\HandlesTableQueries;
@@ -468,6 +469,120 @@ class AdminController extends Controller
         });
 
         return redirect('/show_user')->with('message', __('admin.user_updated_successfully'));
+    }
+
+    public function guru_page(Request $request): View
+    {
+        $data = $this->paginateTable(
+            $request,
+            Guru::query()->orderBy('nama_lengkap'),
+            ['nama_lengkap', 'nip', 'nuptk', 'nik', 'jenis_ptk_id_str', 'jabatan_ptk_id_str', 'status_kepegawaian_id_str', 'no_hp', 'email'],
+            [
+                'name' => 'nama_lengkap',
+                'nip' => 'nip',
+                'nuptk' => 'nuptk',
+                'nik' => 'nik',
+                'jenis_ptk' => 'jenis_ptk_id_str',
+                'jabatan' => 'jabatan_ptk_id_str',
+                'status_kepegawaian' => 'status_kepegawaian_id_str',
+                'phone' => 'no_hp',
+                'email' => 'email',
+            ]
+        );
+
+        $title = __('admin.all_guru');
+
+        return view('admin.show_guru', compact('data', 'title'));
+    }
+
+    public function add_guru()
+    {
+        $title = __('admin.add_new_guru');
+
+        return view('admin.add_guru', compact('title'));
+    }
+
+    public function store_guru(Request $request)
+    {
+        $validatedData = $request->validate($this->guruValidationRules());
+
+        Guru::create($this->guruPayload($validatedData));
+
+        return redirect()->back()->with('message', __('admin.guru_added_successfully'));
+    }
+
+    public function edit_guru($id)
+    {
+        $data = Guru::findOrFail($id);
+
+        $title = __('admin.edit_guru');
+
+        return view('admin.edit_guru', compact('data', 'title'));
+    }
+
+    public function update_guru(Request $request, $id)
+    {
+        $validatedData = $request->validate($this->guruValidationRules());
+
+        $data = Guru::findOrFail($id);
+        $data->update($this->guruPayload($validatedData));
+
+        return redirect('/guru_page')->with('message', __('admin.guru_updated_successfully'));
+    }
+
+    public function guru_delete($id)
+    {
+        $data = Guru::findOrFail($id);
+
+        $data->delete();
+
+        return redirect()->back()->with('message', __('admin.guru_deleted_successfully'));
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function guruValidationRules(): array
+    {
+        return [
+            'nama_lengkap' => 'required|string|max:255',
+            'jenis_kelamin' => 'nullable|in:L,P',
+            'tempat_lahir' => 'nullable|string|max:255',
+            'tanggal_lahir' => 'nullable|date',
+            'agama_id_str' => 'nullable|string|max:255',
+            'nik' => 'nullable|string|max:50',
+            'nuptk' => 'nullable|string|max:50',
+            'nip' => 'nullable|string|max:50',
+            'no_hp' => 'nullable|string|max:20',
+            'email' => 'nullable|email|max:255',
+            'alamat' => 'nullable|string|max:1000',
+            'jenis_ptk_id_str' => 'nullable|string|max:255',
+            'jabatan_ptk_id_str' => 'nullable|string|max:255',
+            'status_kepegawaian_id_str' => 'nullable|string|max:255',
+            'tanggal_masuk' => 'nullable|date',
+            'pendidikan_terakhir' => 'nullable|string|max:255',
+            'jurusan' => 'nullable|string|max:255',
+            'bidang_studi_terakhir' => 'nullable|string|max:255',
+            'pangkat_golongan_terakhir' => 'nullable|string|max:255',
+            'status_aktif' => 'boolean',
+        ];
+    }
+
+    /**
+     * Mirror the Dapodik import: keep the denormalised display columns aligned
+     * with their *_str counterparts when editing teachers manually.
+     *
+     * @param  array<string, mixed>  $validatedData
+     * @return array<string, mixed>
+     */
+    private function guruPayload(array $validatedData): array
+    {
+        $validatedData['status_aktif'] = (bool) ($validatedData['status_aktif'] ?? false);
+        $validatedData['jenis_ptk'] = $validatedData['jenis_ptk_id_str'] ?? null;
+        $validatedData['agama'] = $validatedData['agama_id_str'] ?? null;
+        $validatedData['status_kepegawaian'] = $validatedData['status_kepegawaian_id_str'] ?? null;
+
+        return $validatedData;
     }
 
     public function downloadQr($id)

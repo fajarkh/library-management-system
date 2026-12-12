@@ -71,6 +71,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/edit_user/{id}', [AdminController::class, 'edit_user'])->name('edit_user');
     Route::post('/update_user/{id}', [AdminController::class, 'update_user'])->name('update_user');
 
+    // TEACHERS MANAGEMENT
+    Route::get('/guru_page', [AdminController::class, 'guru_page'])->name('guru_page');
+    Route::get('/add_guru', [AdminController::class, 'add_guru'])->name('add_guru');
+    Route::post('/store_guru', [AdminController::class, 'store_guru'])->name('store_guru');
+    Route::get('/edit_guru/{id}', [AdminController::class, 'edit_guru'])->name('edit_guru');
+    Route::post('/update_guru/{id}', [AdminController::class, 'update_guru'])->name('update_guru');
+    Route::delete('/guru_delete/{id}', [AdminController::class, 'guru_delete'])->name('guru_delete');
+
     // GENERATE QR CODE
     Route::get('/download-qr/{id}', [AdminController::class, 'downloadQr'])->name('downloadQr');
 

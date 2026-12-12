@@ -4,8 +4,68 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "21a0788eae9d94069f50b4afea13e5b9",
+    "content-hash": "c2fa981a6f3f5aaac210c195af779ce7",
     "packages": [
+        {
+            "name": "adereksisusanto/dapodik-api-php",
+            "version": "4.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/adereksisusanto/dapodik-api-php.git",
+                "reference": "1579dfe03514a594a82d6e93fe71e1f07c698a4f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/adereksisusanto/dapodik-api-php/zipball/1579dfe03514a594a82d6e93fe71e1f07c698a4f",
+                "reference": "1579dfe03514a594a82d6e93fe71e1f07c698a4f",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "guzzlehttp/guzzle": "^7.9",
+                "illuminate/collections": "^10.0||^11.0",
+                "php": "^8.2||^8.3"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.68",
+                "pestphp/pest": "^v3.7",
+                "spatie/ray": "^1.41"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Adereksisusanto\\DapodikAPI\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "adereksisusanto",
+                    "email": "adereksisusanto@gmail.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "DAPODIK API for PHP",
+            "homepage": "https://github.com/adereksisusanto/dapodik-api-php",
+            "keywords": [
+                "adereksisusanto",
+                "dapodik-api-php"
+            ],
+            "support": {
+                "issues": "https://github.com/adereksisusanto/dapodik-api-php/issues",
+                "source": "https://github.com/adereksisusanto/dapodik-api-php/tree/4.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/adereksisusanto",
+                    "type": "github"
+                }
+            ],
+            "time": "2025-01-13T17:17:32+00:00"
+        },
         {
             "name": "bacon/bacon-qr-code",
             "version": "v3.0.1",
@@ -7292,12 +7352,12 @@
             "version": "v5.6.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/vlucas/phpdotenv.git",
+                "url": "https://github.com/phpdotenv/phpdotenv.git",
                 "reference": "24ac4c74f91ee2c193fa1aaa5c249cb0822809af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vlucas/phpdotenv/zipball/24ac4c74f91ee2c193fa1aaa5c249cb0822809af",
+                "url": "https://api.github.com/repos/phpdotenv/phpdotenv/zipball/24ac4c74f91ee2c193fa1aaa5c249cb0822809af",
                 "reference": "24ac4c74f91ee2c193fa1aaa5c249cb0822809af",
                 "shasum": ""
             },
