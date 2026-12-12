@@ -86,9 +86,14 @@
 
           {{-- Guru Table --}}
           <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
               <h4 class="mb-0">{{ __('admin.all_guru') }}</h4>
-              <a href="{{ url('add_guru') }}" class="btn btn-primary btn-sm">+ {{ __('admin.add_new_guru') }}</a>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-success btn-sm" id="open-dapodik-modal">
+                  <i class="fa fa-download me-1"></i>{{ __('admin.dapodik_button') }}
+                </button>
+                <a href="{{ url('add_guru') }}" class="btn btn-primary btn-sm">+ {{ __('admin.add_new_guru') }}</a>
+              </div>
             </div>
 
             @include('components.table-filters', [
@@ -170,7 +175,20 @@
       @include('admin.footer')
     </div>
 
+    {{-- Dapodik Guru Import Modal --}}
+    @livewire('modal-ambil-dapodik-guru')
+
     <script>
+      // Open Dapodik Guru Import Modal
+      document.addEventListener('DOMContentLoaded', function() {
+        const btn = document.getElementById('open-dapodik-modal');
+        if (btn) {
+          btn.addEventListener('click', function() {
+            window.dispatchEvent(new CustomEvent('open-dapodik-guru-modal'));
+          });
+        }
+      });
+
       function confirmGuruDelete(ev, form) {
         ev.preventDefault();
 
@@ -190,5 +208,6 @@
         return false;
       }
     </script>
+    @stack('scripts')
   </body>
 </html>
